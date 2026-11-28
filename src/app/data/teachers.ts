@@ -1,0 +1,48 @@
+import { Teacher } from '../types';
+
+export const teachersData: Teacher[] = [
+  {
+    id: 'teacher-1',
+    name: 'Parmeshwar Kumar Mahto',
+    subject: 'Head Master & Mathematics',
+    qualification: 'M.Sc., B.Ed. (Postgraduate)',
+    experience: '14+ years experience',
+    philosophy: 'Disciplined mathematical thinking builds logic and perseverance in young rural learners.',
+    image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&auto=format&fit=crop&q=80',
+    badge: 'Head Master',
+    department: 'Mathematics & Administration',
+  },
+  {
+    id: 'teacher-2',
+    name: 'Sunita Kumari',
+    subject: 'English & Literature',
+    qualification: 'M.A. English, B.Ed.',
+    experience: '10+ years experience',
+    philosophy: 'Imparting fluent English speaking and reading skills opens global horizons for every village child.',
+    image: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&auto=format&fit=crop&q=80',
+    badge: 'English Lead',
+    department: 'Languages',
+  },
+  {
+    id: 'teacher-3',
+    name: 'Rajesh Oraon',
+    subject: 'General Science & Environmental Studies',
+    qualification: 'B.Sc. (Physics), D.El.Ed.',
+    experience: '8+ years experience',
+    philosophy: 'Hands-on observation of nature and everyday physical phenomena makes science accessible and fun.',
+    image: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=600&auto=format&fit=crop&q=80',
+    badge: 'Science Department',
+    department: 'Sciences',
+  },
+  {
+    id: 'teacher-4',
+    name: 'Anjali Pandey',
+    subject: 'Sanskrit & Hindi Literature',
+    qualification: 'M.A. Sanskrit, B.Ed.',
+    experience: '9+ years experience',
+    philosophy: 'Rooted in our cultural heritage, Sanskrit and Hindi cultivate moral values and linguistic precision.',
+    image: 'https://images.unsplash.com/photo-1580894732474-51545642d99d?w=600&auto=format&fit=crop&q=80',
+    badge: 'Language & Moral Science',
+    department: 'Humanities',
+  },
+];

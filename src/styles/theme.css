@@ -1,0 +1,41 @@
+:root {
+  --color-primary: #2563EB;
+  --color-primary-hover: #1D4ED8;
+  --color-blue-light: #EFF6FF;
+  --color-indigo-light: #E0E7FF;
+  --color-heading: #111827;
+  --color-body: #374151;
+  --color-secondary: #6B7280;
+  --color-bg-light: #F9FAFB;
+  --color-border: #E5E7EB;
+  --color-white: #FFFFFF;
+  --color-footer: #111827;
+  --color-footer-muted: #D1D5DB;
+}
+
+/* Smooth scrolling with fixed nav offset */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 60px;
+}
+
+/* Accessible focus styles */
+:focus-visible {
+  outline: 2px solid #2563EB;
+  outline-offset: 2px;
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

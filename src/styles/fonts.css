@@ -1,0 +1,6 @@
+@layer base {
+  :root {
+    --font-heading: 'Source Serif 4', Georgia, serif;
+    --font-serif: 'Source Serif 4', Georgia, serif;
+  }
+}

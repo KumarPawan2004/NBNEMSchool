@@ -1,0 +1,25 @@
+@import './fonts.css';
+@import './theme.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-serif font-light text-gray-700 bg-white antialiased text-sm sm:text-base;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading font-bold text-gray-900 tracking-tight;
+  }
+}
+
+@layer utilities {
+  .section-padding {
+    @apply py-8 sm:py-10 md:py-12 px-4 sm:px-6 lg:px-8;
+  }
+  .container-custom {
+    @apply max-w-6xl mx-auto;
+  }
+}
