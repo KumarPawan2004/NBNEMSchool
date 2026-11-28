@@ -1,4 +1,5 @@
 import React from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { Navigation } from './components/Navigation';
 import { Hero } from './components/Hero';
 import { About } from './components/About';
@@ -49,6 +50,9 @@ export const App: React.FC = () => {
 
       {/* Persistent Floating Scroll To Top */}
       <ScrollToTop />
+
+      {/* Vercel Analytics */}
+      <Analytics />
     </div>
   );
 };
