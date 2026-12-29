@@ -26,8 +26,8 @@ export const Hero: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           {/* Left Column: Official Brand & Intro */}
           <div className="lg:col-span-7 flex flex-col items-start text-left">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white border border-school-border p-0.5 shrink-0 overflow-hidden">
+            <div className="flex items-center gap-4 mb-5">
+              <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-lg bg-white border border-school-border p-1 shrink-0 flex items-center justify-center">
                 <img
                   src={schoolConfig.logo}
                   alt={`${schoolConfig.name} official emblem`}
@@ -36,7 +36,7 @@ export const Hero: React.FC = () => {
               </div>
               <div className="text-left">
                 <p className="text-[11px] font-semibold uppercase tracking-widest text-school-primary">
-                  Est. {schoolConfig.established} • {schoolConfig.schoolType}
+                  {schoolConfig.board} • Est. {schoolConfig.established}
                 </p>
                 <p className="text-xs text-school-muted font-light">
                   Rajiv Nagar, Chatwal, Chanho, Ranchi
@@ -68,19 +68,19 @@ export const Hero: React.FC = () => {
             {/* Clean Typographic Stat Row (No boxed rounded cards) */}
             <div className="w-full grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-4 pt-5 border-t border-school-border">
               <div className="text-left">
-                <span className="text-xl sm:text-2xl font-bold font-heading text-school-heading tabular-nums block">320+</span>
+                <span className="text-xl sm:text-2xl font-bold font-heading text-school-heading tabular-nums block">{schoolConfig.studentStats.total}</span>
                 <span className="text-xs text-school-muted font-light">Students</span>
               </div>
               <div className="text-left">
-                <span className="text-xl sm:text-2xl font-bold font-heading text-school-heading tabular-nums block">26</span>
+                <span className="text-xl sm:text-2xl font-bold font-heading text-school-heading tabular-nums block">{schoolConfig.facultyStats.total}</span>
                 <span className="text-xs text-school-muted font-light">Teachers</span>
               </div>
               <div className="text-left">
-                <span className="text-xl sm:text-2xl font-bold font-heading text-school-heading tabular-nums block">Nur–VIII</span>
-                <span className="text-xs text-school-muted font-light">Classes</span>
+                <span className="text-xl sm:text-2xl font-bold font-heading text-school-heading tabular-nums block">Prep–X</span>
+                <span className="text-xs text-school-muted font-light">{schoolConfig.board}</span>
               </div>
               <div className="text-left">
-                <span className="text-xl sm:text-2xl font-bold font-heading text-school-heading tabular-nums block">28</span>
+                <span className="text-xl sm:text-2xl font-bold font-heading text-school-heading tabular-nums block">{schoolConfig.classrooms}</span>
                 <span className="text-xs text-school-muted font-light">Classrooms</span>
               </div>
             </div>

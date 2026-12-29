@@ -295,7 +295,7 @@ export const Contact: React.FC = () => {
                     }`}
                   >
                     <option value="">Select category…</option>
-                    <option value="Admissions">Admissions (Nursery–VIII)</option>
+                    <option value="Admissions">Admissions (Prep / Nursery–X)</option>
                     <option value="Academics">Academic Curriculum</option>
                     <option value="Fees">Fee Structure</option>
                     <option value="Facilities">Facilities & ICT Lab</option>

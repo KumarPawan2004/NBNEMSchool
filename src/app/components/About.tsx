@@ -47,21 +47,23 @@ export const About: React.FC = () => {
                   {schoolConfig.studentStats.total}
                 </dd>
                 <dd className="text-[11px] text-school-muted font-light">
-                  {schoolConfig.studentStats.boys} Boys, {schoolConfig.studentStats.girls} Girls
+                  {schoolConfig.studentStats.description}
                 </dd>
               </div>
               <div>
-                <dt className="text-[11px] uppercase tracking-wider text-school-muted font-semibold">Faculty</dt>
+                <dt className="text-[11px] uppercase tracking-wider text-school-muted font-semibold">Teachers</dt>
                 <dd className="text-xl font-bold font-heading text-school-primary tabular-nums mt-0.5">
                   {schoolConfig.facultyStats.total}
                 </dd>
                 <dd className="text-[11px] text-school-muted font-light">
-                  {schoolConfig.facultyStats.postgraduate} PG Qualified
+                  {schoolConfig.board}
                 </dd>
               </div>
               <div>
                 <dt className="text-[11px] uppercase tracking-wider text-school-muted font-semibold">Classrooms</dt>
-                <dd className="text-xl font-bold font-heading text-school-primary tabular-nums mt-0.5">28</dd>
+                <dd className="text-xl font-bold font-heading text-school-primary tabular-nums mt-0.5">
+                  {schoolConfig.classrooms}
+                </dd>
                 <dd className="text-[11px] text-school-muted font-light">Two Blocks</dd>
               </div>
             </dl>

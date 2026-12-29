@@ -98,16 +98,14 @@ export interface AdministrativeDetails {
 }
 
 export interface StudentStatistics {
-  total: number;
-  boys: number;
-  girls: number;
+  total: string;
+  description: string;
 }
 
 export interface FacultyStatistics {
-  total: number;
-  male: number;
-  female: number;
+  total: string;
   postgraduate: number;
+  description: string;
 }
 
 export interface SchoolConfig {
@@ -116,12 +114,14 @@ export interface SchoolConfig {
   shortName: string;
   tagline: string;
   established: string;
+  board: string;
   schoolType: string;
   category: string;
   campusType: string;
   mediumOfInstruction: string;
   additionalLanguages: string[];
   classesOffered: string;
+  classrooms: string;
   building: string;
   logo: string;
   address: string;

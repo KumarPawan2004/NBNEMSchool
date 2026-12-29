@@ -21,14 +21,16 @@ export const schoolConfig: SchoolConfig = {
   shortName: 'NBN English Medium School',
   tagline: 'Quality Education • Moral Values • Holistic Growth',
   established: '2012',
+  board: 'CBSE Board',
   schoolType: 'Co-Educational',
-  category: 'Primary with Upper Primary',
+  category: 'CBSE Affiliated · Prep & Nursery to Class X',
   campusType: 'Rural Campus',
   mediumOfInstruction: 'English',
   additionalLanguages: ['Hindi', 'Sanskrit'],
-  classesOffered: 'Nursery to Class VIII',
-  building: 'Private School Building (Two Blocks, ~28 Classrooms)',
-  logo: '/school-logo.jpg',
+  classesOffered: 'Prep, Nursery to Class X',
+  classrooms: '35+',
+  building: 'Private School Building (Two Blocks, 35+ Classrooms)',
+  logo: '/school-logo.png',
 
   // Location & Administrative Details
   address: 'Rajiv Nagar, Chatwal, Chanho, Ranchi, Jharkhand, India – 835214',
@@ -62,17 +64,15 @@ export const schoolConfig: SchoolConfig = {
 
   // Student Demographics
   studentStats: {
-    total: 320,
-    boys: 181,
-    girls: 139,
+    total: '1000+',
+    description: 'Co-Educational Students',
   },
 
   // Faculty Demographics
   facultyStats: {
-    total: 26,
-    male: 9,
-    female: 20,
+    total: '35+',
     postgraduate: 4,
+    description: 'Experienced & Qualified Educators',
   },
 
   // Core Vision & Mission
@@ -85,15 +85,15 @@ export const schoolConfig: SchoolConfig = {
 
   // Reasons to Choose NBN School
   whyChoose: [
-    'English Medium Education from foundational to upper primary',
-    'Experienced and dedicated teaching staff of 26 teachers',
+    'CBSE curriculum with English medium education',
+    'Experienced teaching staff of 35+ dedicated educators',
     'Safe and disciplined learning environment',
     'Focus on moral values and character development',
     'Modern digital learning and ICT lab facilities',
     'Spacious playground and active physical education',
-    'Affordable and accessible quality education for rural families',
+    'Affordable and accessible quality education for families',
     'Supportive co-educational learning atmosphere',
-    'Holistic student development integrating academics, sports & arts',
+    'Holistic student development across academics, sports & arts',
   ],
 
   // Key Facilities
@@ -117,7 +117,7 @@ export const schoolConfig: SchoolConfig = {
   // Physical Infrastructure
   infrastructure: [
     'Private School Building with Two Dedicated Blocks',
-    'Approximately 28 Spacious, Well-Ventilated Classrooms',
+    '35+ Spacious, Well-Ventilated Classrooms',
     'Head Teacher and Administrative Office Room',
     'Secure Perimeter Boundary Wall',
     'Spacious Campus Playground for Sports and Assemblies',
@@ -141,6 +141,7 @@ export const schoolConfig: SchoolConfig = {
 
   // Classes Offered
   classesList: [
+    'Prep',
     'Nursery',
     'LKG',
     'UKG',
@@ -152,14 +153,16 @@ export const schoolConfig: SchoolConfig = {
     'Class VI',
     'Class VII',
     'Class VIII',
+    'Class IX',
+    'Class X',
   ],
 
   // Quick Stats Highlight
   stats: [
-    { value: '320+', label: 'Total Students', description: '181 Boys & 139 Girls enrolled' },
-    { value: '26', label: 'Faculty Members', description: 'Experienced & PG qualified teachers' },
-    { value: '2012', label: 'Established', description: 'Over a decade of academic service' },
-    { value: '28', label: 'Classrooms', description: 'Two blocks with ICT Lab & Library' },
+    { value: '1000+', label: 'Total Students', description: 'Prep / Nursery to Class X' },
+    { value: '35+', label: 'Teachers', description: 'Qualified CBSE educators' },
+    { value: '2012', label: 'Established', description: 'CBSE Board Curriculum' },
+    { value: '35+', label: 'Classrooms', description: 'Two blocks with ICT Lab & Library' },
   ],
 
   // SEO & Discoverability Keywords

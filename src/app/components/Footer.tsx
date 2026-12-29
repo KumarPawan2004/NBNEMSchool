@@ -57,7 +57,7 @@ export const Footer: React.FC = () => {
               onClick={(e) => handleNavClick(e, '#home')}
               className="inline-flex items-center gap-3 group interactive-btn"
             >
-              <div className="w-10 h-10 rounded-full bg-white border border-slate-700 flex items-center justify-center shrink-0 overflow-hidden p-0.5">
+              <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-md bg-white border border-slate-700 flex items-center justify-center shrink-0 p-1">
                 <img
                   src={schoolConfig.logo}
                   alt={`${schoolConfig.name} official emblem`}

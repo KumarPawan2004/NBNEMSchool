@@ -64,7 +64,7 @@ export const Teachers: React.FC = () => {
         <div className="pt-4 border-t border-school-border text-xs sm:text-sm text-school-body font-light text-left">
           <span className="font-semibold text-school-heading">Faculty Summary: </span>
           <span>
-            {schoolConfig.facultyStats.total} Total · {schoolConfig.facultyStats.male} Male · {schoolConfig.facultyStats.female} Female · {schoolConfig.facultyStats.postgraduate} Postgraduate Qualified
+            {schoolConfig.facultyStats.total} Teachers · {schoolConfig.facultyStats.description} · {schoolConfig.board}
           </span>
         </div>
       </div>

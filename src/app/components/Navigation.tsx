@@ -96,7 +96,7 @@ export const Navigation: React.FC = () => {
             className="flex items-center gap-2.5 group rounded-md py-1 interactive-btn"
             aria-label={`${schoolConfig.name} - Back to top`}
           >
-            <div className="w-10 h-10 rounded-full bg-white border border-school-border flex items-center justify-center shrink-0 overflow-hidden p-0.5">
+            <div className="w-12 h-12 sm:w-[52px] sm:h-[52px] bg-white flex items-center justify-center shrink-0">
               <img
                 src={schoolConfig.logo}
                 alt={`${schoolConfig.name} official emblem`}

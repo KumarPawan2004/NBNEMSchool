@@ -13,12 +13,12 @@ export type BlogCategory = (typeof blogCategories)[number];
 export const blogPostsData: BlogPost[] = [
   {
     id: 'post-1',
-    title: 'Admissions Open: Nursery to Class VIII for the Academic Session',
-    excerpt: 'Welcoming parents and children from Rajiv Nagar, Chatwal, and Chanho block for new admissions.',
+    title: 'Admissions Open: Prep & Nursery to Class X for the Academic Session',
+    excerpt: 'Welcoming parents and students from Rajiv Nagar, Chatwal, and Chanho block for CBSE admissions.',
     content: [
-      'Nav Bharat Nirman English Medium School is pleased to announce admissions open from Nursery to Class VIII for the upcoming academic session. Our school provides dedicated English Medium education tailored to rural students with strong emphasis on discipline and moral values.',
+      'Nav Bharat Nirman English Medium School is pleased to announce admissions open from Prep and Nursery to Class X for the upcoming academic session under the CBSE curriculum.',
       'Parents seeking admission are cordially invited to visit our school campus in Rajiv Nagar, Chatwal, Chanho. Our administrative desk is available Monday through Saturday from 9:00 AM to 1:30 PM to guide you regarding documents and curriculum overview.',
-      'Special focus is placed on small class sizes, individualized attention from our 26 dedicated teachers, and foundational language development in English, Hindi, and Sanskrit.',
+      'Special focus is placed on disciplined learning, individualized attention from our 35+ dedicated teachers, and language development in English, Hindi, and Sanskrit.',
     ],
     category: 'Academic',
     date: 'November 15, 2026',
@@ -34,9 +34,9 @@ export const blogPostsData: BlogPost[] = [
   {
     id: 'post-2',
     title: 'Computer Education & Digital Literacy Sessions in our ICT Lab',
-    excerpt: 'Upper primary students learn fundamental typing, operating systems, and computer applications.',
+    excerpt: 'Students learn fundamental typing, operating systems, and computer applications.',
     content: [
-      'In today’s digital era, computer literacy is crucial. At Nav Bharat Nirman English Medium School, our ICT Laboratory equipped with 7 functional desktop systems and 2 laptops provides weekly practical computer sessions for students of Classes V to VIII.',
+      'In today’s digital era, computer literacy is crucial. At Nav Bharat Nirman English Medium School, our ICT Laboratory equipped with 7 functional desktop systems and 2 laptops provides weekly practical computer sessions for students through Class X.',
       'Students are taught keyboard navigation, word processing, basic digital spreadsheets, and internet educational research under the guidance of our computer instructor.',
       'This initiative bridges the digital divide for students in rural Chanho, preparing them with practical skills for modern higher education.',
     ],
@@ -54,9 +54,9 @@ export const blogPostsData: BlogPost[] = [
   {
     id: 'post-3',
     title: 'Annual Student Health & Medical Check-up Camp Conducted',
-    excerpt: 'Comprehensive vision, general wellness, and hygiene screening organized for all 320 students.',
+    excerpt: 'Comprehensive vision, general wellness, and hygiene screening organized for our 1000+ students.',
     content: [
-      'A comprehensive student medical screening camp was conducted at the Nav Bharat Nirman campus in coordination with regional health professionals. All 320 enrolled boys and girls underwent height, weight, eyesight, dental, and general health screenings.',
+      'A comprehensive student medical screening camp was conducted at the Nav Bharat Nirman campus in coordination with regional health professionals. Over 1000 enrolled students underwent height, weight, eyesight, dental, and general health screenings.',
       'Health cards were updated for every student and health guidelines were distributed to parents during the afternoon follow-up session.',
       'We place utmost priority on physical wellbeing, clean drinking water, and sanitary facilities as foundations for effective learning.',
     ],
@@ -76,7 +76,7 @@ export const blogPostsData: BlogPost[] = [
     title: 'Annual Sports Day & Traditional Rural Games Tournament',
     excerpt: 'Students showcased teamwork and athletic talent in track races, kabaddi, and kho-kho.',
     content: [
-      'The school playground came alive with enthusiastic cheers as students from Nursery through Class VIII participated in our Annual Sports Day competitions.',
+      'The school playground came alive with enthusiastic cheers as students from Prep & Nursery through Class X participated in our Annual Sports Day competitions.',
       'Events included sprints, relay races, sack race for pre-primary, and traditional matches of kabaddi and kho-kho for upper primary boys and girls.',
       'Head Master Parmeshwar Kumar Mahto awarded certificates and medals to the winning teams, praising their sportsmanship and team spirit.',
     ],

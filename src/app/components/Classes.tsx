@@ -41,9 +41,9 @@ export const Classes: React.FC = () => {
     >
       <div className="container-custom">
         <SectionHeading
-          badge="Nursery to Class VIII"
+          badge={`${schoolConfig.board} • ${schoolConfig.classesOffered}`}
           title="Classes & Programs"
-          description="English medium instruction paired with Hindi and Sanskrit for foundational clarity and disciplined growth."
+          description="CBSE English medium instruction paired with Hindi and Sanskrit from Prep & Nursery through Class X."
           align="left"
         />
 
