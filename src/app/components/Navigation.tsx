@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { Menu, X, ShieldAlert, GraduationCap } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { Menu, X, Info, GraduationCap } from 'lucide-react';
 import { navigationItems, schoolConfig } from '../data/school';
 
 export const Navigation: React.FC = () => {
@@ -7,19 +7,20 @@ export const Navigation: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
   const [portalModalOpen, setPortalModalOpen] = useState(false);
+  const portalTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const mobileCloseRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 15);
+      setIsScrolled(window.scrollY > 12);
 
       const sections = navigationItems.map((item) => item.id);
-      const scrollPos = window.scrollY + 80;
+      const scrollPos = window.scrollY + 88;
 
       for (let i = sections.length - 1; i >= 0; i--) {
         const sectionEl = document.getElementById(sections[i]);
         if (sectionEl) {
-          const top = sectionEl.offsetTop;
-          if (scrollPos >= top) {
+          if (scrollPos >= sectionEl.offsetTop) {
             setActiveSection(sections[i]);
             break;
           }
@@ -36,7 +37,10 @@ export const Navigation: React.FC = () => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         if (mobileMenuOpen) setMobileMenuOpen(false);
-        if (portalModalOpen) setPortalModalOpen(false);
+        if (portalModalOpen) {
+          setPortalModalOpen(false);
+          portalTriggerRef.current?.focus();
+        }
       }
     };
     window.addEventListener('keydown', handleKeyDown);
@@ -44,19 +48,21 @@ export const Navigation: React.FC = () => {
   }, [mobileMenuOpen, portalModalOpen]);
 
   useEffect(() => {
-    if (mobileMenuOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
+    document.body.style.overflow = mobileMenuOpen || portalModalOpen ? 'hidden' : '';
+    if (portalModalOpen) {
+      setTimeout(() => mobileCloseRef.current?.focus(), 20);
     }
-  }, [mobileMenuOpen]);
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [mobileMenuOpen, portalModalOpen]);
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
     const targetId = href.replace('#', '');
     const targetElement = document.getElementById(targetId);
     if (targetElement) {
-      const navHeight = 60;
+      const navHeight = 64;
       const targetPosition = targetElement.getBoundingClientRect().top + window.scrollY - navHeight;
       window.scrollTo({
         top: targetPosition,
@@ -69,47 +75,48 @@ export const Navigation: React.FC = () => {
 
   return (
     <>
+      {/* Accessible skip link for keyboard users */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-md focus:bg-school-primary focus:text-white focus:text-xs focus:font-semibold"
+      >
+        Skip to main content
+      </a>
+
       <header
-        className={`fixed top-0 left-0 right-0 z-40 h-[56px] sm:h-[60px] transition-all duration-200 ${
-          isScrolled
-            ? 'bg-white/95 backdrop-blur-md shadow-xs border-b border-gray-200/90'
-            : 'bg-white/90 backdrop-blur-sm border-b border-gray-100'
+        className={`fixed top-0 left-0 right-0 z-40 h-16 transition-colors duration-150 bg-white border-b ${
+          isScrolled ? 'border-school-border' : 'border-slate-100'
         }`}
       >
-        <div className="max-w-6xl mx-auto h-full px-3 sm:px-6 lg:px-8 flex items-center justify-between">
+        <div className="max-w-6xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
           {/* Logo & School Name */}
           <a
             href="#home"
             onClick={(e) => handleNavClick(e, '#home')}
-            className="flex items-center gap-2 sm:gap-2.5 group focus:outline-none focus:ring-1 focus:ring-blue-600 rounded py-0.5"
+            className="flex items-center gap-2.5 group rounded-md py-1 interactive-btn"
             aria-label={`${schoolConfig.name} - Back to top`}
           >
-            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-blue-50 border border-blue-200 flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-full bg-white border border-school-border flex items-center justify-center shrink-0 overflow-hidden p-0.5">
               <img
                 src={schoolConfig.logo}
-                alt={`${schoolConfig.name} emblem`}
-                className="w-7 h-7 object-contain"
-                onError={(e) => {
-                  const target = e.currentTarget;
-                  target.style.display = 'none';
-                  target.parentElement!.innerHTML = '<span class="text-blue-600 font-bold text-xs">NBN</span>';
-                }}
+                alt={`${schoolConfig.name} official emblem`}
+                className="w-full h-full object-contain"
               />
             </div>
-            <div className="flex flex-col min-w-0">
-              <span className="font-heading font-bold text-gray-900 text-xs sm:text-sm lg:text-base leading-tight tracking-tight group-hover:text-blue-600 transition-colors truncate max-w-[200px] sm:max-w-xs md:max-w-md">
+            <div className="flex flex-col min-w-0 text-left">
+              <span className="font-heading font-bold text-school-heading text-sm sm:text-base leading-tight tracking-tight group-hover:text-school-primary transition-colors truncate max-w-[190px] sm:max-w-xs">
                 Nav Bharat Nirman
               </span>
-              <span className="text-[10px] text-gray-500 font-light truncate hidden sm:block">
-                English Medium School • Rajiv Nagar, Chanho
+              <span className="text-[11px] text-school-muted font-light truncate hidden sm:block">
+                English Medium School, Chanho
               </span>
             </div>
           </a>
 
-          {/* Desktop Navigation Links (Includes single, clean Contact link) */}
+          {/* Desktop Navigation Links */}
           <nav
             aria-label="Main Navigation"
-            className="hidden lg:flex items-center space-x-1"
+            className="hidden lg:flex items-center gap-1"
           >
             {navigationItems.map((item) => {
               const isActive = activeSection === item.id;
@@ -118,10 +125,10 @@ export const Navigation: React.FC = () => {
                   key={item.id}
                   href={item.href}
                   onClick={(e) => handleNavClick(e, item.href)}
-                  className={`text-xs px-2.5 py-1.5 rounded transition-colors ${
+                  className={`text-sm px-2.5 py-1.5 rounded-md transition-colors duration-150 active:scale-[0.98] ${
                     isActive
-                      ? 'text-blue-700 bg-blue-50 font-semibold shadow-2xs'
-                      : 'text-gray-700 font-normal hover:text-blue-600 hover:bg-gray-50'
+                      ? 'text-school-primary bg-school-primary-soft font-semibold'
+                      : 'text-school-body font-normal hover:text-school-primary hover:bg-school-surface'
                   }`}
                   aria-current={isActive ? 'page' : undefined}
                 >
@@ -133,76 +140,84 @@ export const Navigation: React.FC = () => {
 
           {/* Right Header Actions */}
           <div className="flex items-center gap-2">
-            {/* Portal Action for Desktop */}
             <button
+              ref={portalTriggerRef}
               type="button"
               onClick={() => setPortalModalOpen(true)}
-              className="hidden lg:inline-flex items-center gap-1 text-[11px] font-normal px-2.5 py-1 rounded-full border border-blue-200 text-blue-700 bg-blue-50/70 hover:bg-blue-100 transition-colors"
+              className="hidden lg:inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-md border border-school-border text-school-primary bg-white hover:bg-school-primary-soft interactive-btn"
+              aria-haspopup="dialog"
             >
-              <GraduationCap className="w-3.5 h-3.5 text-blue-600" aria-hidden="true" />
+              <GraduationCap className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
               <span>Portal</span>
             </button>
 
-            {/* Mobile Menu Hamburger Button (Only on mobile/tablet) */}
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-1.5 rounded text-gray-700 hover:text-blue-600 hover:bg-gray-100 lg:hidden"
+              className="p-2 rounded-md text-school-heading hover:text-school-primary hover:bg-school-surface lg:hidden interactive-btn min-w-[40px] min-h-[40px] flex items-center justify-center"
               aria-expanded={mobileMenuOpen}
-              aria-label="Toggle menu"
+              aria-controls="mobile-nav-drawer"
+              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             >
               {mobileMenuOpen ? (
-                <X className="w-5 h-5" aria-hidden="true" />
+                <X className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
               ) : (
-                <Menu className="w-5 h-5" aria-hidden="true" />
+                <Menu className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
               )}
             </button>
           </div>
         </div>
       </header>
 
-      {/* Mobile Drawer (Single clean list of navigation items) */}
+      {/* Mobile Drawer */}
       {mobileMenuOpen && (
         <div
+          id="mobile-nav-drawer"
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 top-[56px] z-30 bg-black/30 backdrop-blur-xs lg:hidden animate-fadeIn"
+          aria-label="Mobile Navigation"
+          className="fixed inset-0 top-16 z-30 bg-slate-900/35 lg:hidden"
           onClick={() => setMobileMenuOpen(false)}
         >
           <div
-            className="bg-white border-b border-gray-200 shadow-lg px-4 py-4 space-y-1 max-h-[calc(100vh-56px)] overflow-y-auto"
+            className="bg-white border-b border-school-border px-4 py-4 max-h-[calc(100dvh-64px)] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
-            {navigationItems.map((item) => {
-              const isActive = activeSection === item.id;
-              return (
-                <a
-                  key={item.id}
-                  href={item.href}
-                  onClick={(e) => handleNavClick(e, item.href)}
-                  className={`flex items-center justify-between text-xs px-3 py-2.5 rounded transition-colors ${
-                    isActive
-                      ? 'text-blue-700 bg-blue-50 font-semibold'
-                      : 'text-gray-800 font-normal hover:bg-gray-50 hover:text-blue-600'
-                  }`}
-                >
-                  <span>{item.label}</span>
-                  {isActive && <span className="w-1.5 h-1.5 rounded-full bg-blue-600"></span>}
-                </a>
-              );
-            })}
+            <nav className="divide-y divide-slate-100" aria-label="Mobile Menu Links">
+              {navigationItems.map((item) => {
+                const isActive = activeSection === item.id;
+                return (
+                  <a
+                    key={item.id}
+                    href={item.href}
+                    onClick={(e) => handleNavClick(e, item.href)}
+                    className={`flex items-center justify-between text-sm px-3 py-3 transition-colors duration-150 active:bg-school-primary-soft ${
+                      isActive
+                        ? 'text-school-primary bg-school-primary-soft font-semibold'
+                        : 'text-school-heading font-normal hover:bg-school-surface hover:text-school-primary'
+                    }`}
+                    aria-current={isActive ? 'page' : undefined}
+                  >
+                    <span>{item.label}</span>
+                    {isActive && (
+                      <span className="text-[11px] font-semibold text-school-primary">Active</span>
+                    )}
+                  </a>
+                );
+              })}
+            </nav>
 
-            {/* Clean bottom drawer link for School Portal */}
-            <div className="pt-3 mt-2 border-t border-gray-100">
+            <div className="pt-4 mt-2 border-t border-school-border">
               <button
                 type="button"
                 onClick={() => {
                   setMobileMenuOpen(false);
                   setPortalModalOpen(true);
                 }}
-                className="w-full text-center text-xs py-2 px-3 rounded border border-blue-200 text-blue-700 bg-blue-50 font-medium hover:bg-blue-100 transition-colors"
+                className="w-full inline-flex items-center justify-center gap-2 text-xs font-semibold py-2.5 px-4 rounded-md border border-school-border text-school-primary bg-white hover:bg-school-primary-soft interactive-btn min-h-[42px]"
               >
-                School Portal (Coming Soon)
+                <GraduationCap className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
+                <span>School Portal (Coming Soon)</span>
               </button>
             </div>
           </div>
@@ -214,46 +229,55 @@ export const Navigation: React.FC = () => {
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs"
-          onClick={() => setPortalModalOpen(false)}
+          aria-labelledby="portal-dialog-title"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50"
+          onClick={() => {
+            setPortalModalOpen(false);
+            portalTriggerRef.current?.focus();
+          }}
         >
           <div
-            className="bg-white rounded-xl max-w-sm w-full p-5 shadow-xl border border-gray-100 relative"
+            className="bg-white rounded-lg max-w-sm w-full p-5 border border-school-border relative"
             onClick={(e) => e.stopPropagation()}
           >
             <button
+              ref={mobileCloseRef}
               type="button"
-              onClick={() => setPortalModalOpen(false)}
-              className="absolute top-3.5 right-3.5 p-1 rounded-full text-gray-400 hover:text-gray-600"
-              aria-label="Close"
+              onClick={() => {
+                setPortalModalOpen(false);
+                portalTriggerRef.current?.focus();
+              }}
+              className="absolute top-3.5 right-3.5 p-1.5 rounded-md text-school-muted hover:text-school-heading hover:bg-school-surface interactive-btn"
+              aria-label="Close dialog"
             >
-              <X className="w-4 h-4" />
+              <X className="w-4 h-4" strokeWidth={1.75} />
             </button>
 
-            <div className="flex items-center gap-2.5 mb-2.5">
-              <div className="w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center text-blue-600">
-                <ShieldAlert className="w-4 h-4" />
-              </div>
+            <div className="flex items-start gap-2.5 mb-3 pr-6">
+              <Info className="w-5 h-5 text-school-primary shrink-0 mt-0.5" strokeWidth={1.75} />
               <div>
-                <h3 className="text-sm font-bold font-heading text-gray-900">
-                  Student & Parent Portal
+                <h3 id="portal-dialog-title" className="text-base font-bold font-heading text-school-heading">
+                  School Portal
                 </h3>
-                <span className="text-[10px] text-amber-700 font-semibold bg-amber-50 px-1.5 py-0.5 rounded">
-                  Phase 2 Feature
-                </span>
+                <p className="text-[11px] font-semibold text-school-primary uppercase tracking-wider mt-0.5">
+                  Coming in Phase 2
+                </p>
               </div>
             </div>
 
-            <p className="text-xs text-gray-600 font-light leading-relaxed mb-4">
-              Online student records, fee receipts, and marksheet tracking will be available in Phase 2. Please visit the school office at Rajiv Nagar, Chanho for in-person administrative support.
+            <p className="text-sm text-school-body font-light leading-relaxed mb-5 text-left">
+              Online student records, fee receipts, and academic results will be introduced in Phase 2. For current assistance, please visit the school office at Rajiv Nagar, Chanho.
             </p>
 
             <button
               type="button"
-              onClick={() => setPortalModalOpen(false)}
-              className="w-full text-xs font-semibold py-2 rounded bg-blue-600 text-white hover:bg-blue-700"
+              onClick={() => {
+                setPortalModalOpen(false);
+                portalTriggerRef.current?.focus();
+              }}
+              className="w-full text-xs font-semibold py-2.5 rounded-md bg-school-primary text-white hover:bg-school-primary-hover interactive-btn min-h-[40px]"
             >
-              Return to Website
+              Close Notice
             </button>
           </div>
         </div>

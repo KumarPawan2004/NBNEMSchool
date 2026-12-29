@@ -7,19 +7,28 @@
 
 @layer base {
   body {
-    @apply font-serif font-light text-gray-700 bg-white antialiased text-sm sm:text-base;
+    @apply font-serif font-light text-school-body bg-school-white antialiased text-sm sm:text-base;
+    color: var(--color-body);
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-heading font-bold text-gray-900 tracking-tight;
+    @apply font-heading font-bold text-school-heading tracking-tight;
+    color: var(--color-heading);
+  }
+
+  input, select, textarea {
+    font-family: var(--font-serif);
   }
 }
 
 @layer utilities {
   .section-padding {
-    @apply py-8 sm:py-10 md:py-12 px-4 sm:px-6 lg:px-8;
+    @apply py-10 sm:py-12 md:py-14 px-4 sm:px-6 lg:px-8;
   }
   .container-custom {
     @apply max-w-6xl mx-auto;
+  }
+  .interactive-btn {
+    @apply transition-colors duration-150 active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed;
   }
 }

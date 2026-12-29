@@ -1,5 +1,5 @@
 import React from 'react';
-import { CheckCircle2, Laptop, Sun, Shield } from 'lucide-react';
+import { Check, Laptop, Sun, Shield } from 'lucide-react';
 import { SectionHeading } from './SectionHeading';
 import { schoolConfig } from '../data/school';
 
@@ -8,110 +8,115 @@ export const About: React.FC = () => {
     <section
       id="about"
       aria-label="About the School"
-      className="py-6 sm:py-8 md:py-10 px-4 sm:px-6 lg:px-8 bg-white scroll-mt-14"
+      className="section-padding bg-white border-b border-school-border scroll-mt-16"
     >
-      <div className="max-w-6xl mx-auto">
-        {/* Section Heading - Compact */}
+      <div className="container-custom">
         <SectionHeading
           badge="Our School"
-          title="About"
-          highlight="Nav Bharat Nirman"
-          description="Providing quality English Medium education with traditional moral values and holistic growth in Rajiv Nagar, Chatwal, Chanho since 2012."
+          title="About Us"
+          description="Quality English medium education rooted in discipline and moral values in Rajiv Nagar, Chanho since 2012."
+          align="left"
         />
 
-        {/* 2-Column Overview: Mission & Vision */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center mb-8">
-          {/* Left Column: Mission & Vision */}
-          <div className="lg:col-span-7 space-y-4">
-            <div className="bg-blue-50/60 border border-blue-100 rounded-xl p-4">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-blue-700 block mb-1">
-                Our Institutional Vision
-              </span>
-              <p className="text-xs sm:text-sm text-gray-800 font-light leading-relaxed">
+        {/* Two-column editorial layout (no boxed rounded cards) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start mb-10">
+          {/* Left: Vision, Mission & Student/Faculty counts */}
+          <div className="lg:col-span-7 space-y-6 text-left">
+            <div className="border-l-2 border-school-primary pl-4">
+              <h3 className="text-sm font-bold font-heading text-school-heading uppercase tracking-wider mb-1">
+                Our Vision
+              </h3>
+              <p className="text-sm text-school-body font-light leading-relaxed">
                 {schoolConfig.visionLong}
               </p>
             </div>
 
-            <div className="bg-gray-50 border border-gray-200 rounded-xl p-4">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-gray-800 block mb-1">
-                Our Dedicated Mission
-              </span>
-              <p className="text-xs sm:text-sm text-gray-700 font-light leading-relaxed">
+            <div className="border-l-2 border-school-border pl-4">
+              <h3 className="text-sm font-bold font-heading text-school-heading uppercase tracking-wider mb-1">
+                Our Mission
+              </h3>
+              <p className="text-sm text-school-body font-light leading-relaxed">
                 {schoolConfig.mission}
               </p>
             </div>
 
-            {/* Quick Metrics */}
-            <div className="grid grid-cols-3 gap-2.5 pt-1">
-              <div className="p-2.5 rounded-lg border border-gray-200 text-center bg-white">
-                <span className="text-base font-bold font-heading text-blue-600 block">320</span>
-                <span className="text-[10px] text-gray-500 font-light">181 Boys / 139 Girls</span>
+            <dl className="grid grid-cols-3 gap-4 pt-5 border-t border-school-border">
+              <div>
+                <dt className="text-[11px] uppercase tracking-wider text-school-muted font-semibold">Students</dt>
+                <dd className="text-xl font-bold font-heading text-school-primary tabular-nums mt-0.5">
+                  {schoolConfig.studentStats.total}
+                </dd>
+                <dd className="text-[11px] text-school-muted font-light">
+                  {schoolConfig.studentStats.boys} Boys, {schoolConfig.studentStats.girls} Girls
+                </dd>
               </div>
-              <div className="p-2.5 rounded-lg border border-gray-200 text-center bg-white">
-                <span className="text-base font-bold font-heading text-blue-600 block">26</span>
-                <span className="text-[10px] text-gray-500 font-light">Dedicated Teachers</span>
+              <div>
+                <dt className="text-[11px] uppercase tracking-wider text-school-muted font-semibold">Faculty</dt>
+                <dd className="text-xl font-bold font-heading text-school-primary tabular-nums mt-0.5">
+                  {schoolConfig.facultyStats.total}
+                </dd>
+                <dd className="text-[11px] text-school-muted font-light">
+                  {schoolConfig.facultyStats.postgraduate} PG Qualified
+                </dd>
               </div>
-              <div className="p-2.5 rounded-lg border border-gray-200 text-center bg-white">
-                <span className="text-base font-bold font-heading text-blue-600 block">28</span>
-                <span className="text-[10px] text-gray-500 font-light">Spacious Classrooms</span>
+              <div>
+                <dt className="text-[11px] uppercase tracking-wider text-school-muted font-semibold">Classrooms</dt>
+                <dd className="text-xl font-bold font-heading text-school-primary tabular-nums mt-0.5">28</dd>
+                <dd className="text-[11px] text-school-muted font-light">Two Blocks</dd>
               </div>
-            </div>
+            </dl>
           </div>
 
-          {/* Right Column: Classroom Image & Infrastructure Highlights */}
-          <div className="lg:col-span-5 space-y-3">
-            <div className="relative rounded-xl overflow-hidden shadow-soft border border-gray-200 aspect-16/10">
-              <img
-                src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=800&auto=format&fit=crop&q=80"
-                alt="Students learning in English medium classroom at Nav Bharat Nirman"
-                className="w-full h-full object-cover"
-                loading="lazy"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-gray-950/60 via-transparent to-transparent" />
-              <div className="absolute bottom-2.5 left-3 right-3 text-white">
-                <p className="text-[11px] font-bold">Nursery to Class VIII Co-Educational Classes</p>
-                <p className="text-[10px] text-gray-200 font-light">English medium with Hindi and Sanskrit language instruction</p>
+          {/* Right: Classroom Photo & Key Infrastructure List */}
+          <div className="lg:col-span-5 space-y-4">
+            <figure className="overflow-hidden rounded-lg border border-school-border bg-white">
+              <div className="aspect-[16/10] w-full overflow-hidden bg-slate-100">
+                <img
+                  src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=900&auto=format&fit=crop&q=80"
+                  alt="Students learning in an English medium classroom at Nav Bharat Nirman"
+                  className="w-full h-full object-cover"
+                  loading="lazy"
+                />
               </div>
-            </div>
+            </figure>
 
-            {/* Infrastructure Pills */}
-            <div className="bg-gray-50 border border-gray-200 rounded-xl p-3 text-xs text-gray-700 space-y-1.5 font-light">
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-3.5 h-3.5 text-blue-600 shrink-0" />
-                <span>Private School Building with 2 dedicated blocks & boundary wall</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Laptop className="w-3.5 h-3.5 text-blue-600 shrink-0" />
-                <span>ICT Lab: 7 Computers, 2 Laptops, 2 Printers & Internet</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Sun className="w-3.5 h-3.5 text-blue-600 shrink-0" />
-                <span>Solar Power system & Rainwater Harvesting facility</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Shield className="w-3.5 h-3.5 text-blue-600 shrink-0" />
-                <span>Clean drinking water, separate washrooms & accessibility ramps</span>
-              </div>
-            </div>
+            <ul className="divide-y divide-school-border border-t border-b border-school-border text-xs sm:text-sm text-school-body font-light text-left">
+              <li className="py-2.5 flex items-start gap-2.5">
+                <Check className="w-4 h-4 text-school-primary shrink-0 mt-0.5" strokeWidth={1.75} aria-hidden="true" />
+                <span>Private building with two blocks and boundary wall</span>
+              </li>
+              <li className="py-2.5 flex items-start gap-2.5">
+                <Laptop className="w-4 h-4 text-school-primary shrink-0 mt-0.5" strokeWidth={1.75} aria-hidden="true" />
+                <span>ICT Lab: 7 computers, 2 laptops, 2 printers, and internet</span>
+              </li>
+              <li className="py-2.5 flex items-start gap-2.5">
+                <Sun className="w-4 h-4 text-school-primary shrink-0 mt-0.5" strokeWidth={1.75} aria-hidden="true" />
+                <span>Solar power supply and rainwater harvesting</span>
+              </li>
+              <li className="py-2.5 flex items-start gap-2.5">
+                <Shield className="w-4 h-4 text-school-primary shrink-0 mt-0.5" strokeWidth={1.75} aria-hidden="true" />
+                <span>Clean drinking water, separate washrooms, and ramps</span>
+              </li>
+            </ul>
           </div>
         </div>
 
-        {/* Why Choose NBN School Grid */}
-        <div className="border-t border-gray-100 pt-6">
-          <h3 className="text-center text-base sm:text-lg font-bold font-heading text-gray-900 mb-4">
-            Why Choose Nav Bharat Nirman English Medium School?
+        {/* Why Choose Us — clean hairline grid, no individual rounded boxes */}
+        <div className="pt-8 border-t border-school-border">
+          <h3 className="text-lg font-bold font-heading text-school-heading mb-4 text-left">
+            Why Choose Us
           </h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-0 border-t border-school-border text-left">
             {schoolConfig.whyChoose.map((point, index) => (
-              <div
+              <li
                 key={index}
-                className="bg-gray-50/80 border border-gray-200/90 rounded-lg p-3 flex items-start gap-2.5"
+                className="py-3 border-b border-school-border flex items-start gap-2.5 text-sm text-school-body font-light leading-snug"
               >
-                <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
-                <span className="text-xs text-gray-700 font-light leading-snug">{point}</span>
-              </div>
+                <Check className="w-4 h-4 text-school-primary shrink-0 mt-0.5" strokeWidth={1.75} aria-hidden="true" />
+                <span>{point}</span>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </div>
     </section>

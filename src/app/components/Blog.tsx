@@ -1,5 +1,5 @@
-import React, { useState, useMemo } from 'react';
-import { Calendar, Clock, ArrowRight, X, Info } from 'lucide-react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
+import { Calendar, Clock, ArrowRight, X, Info, AlertCircle } from 'lucide-react';
 import { SectionHeading } from './SectionHeading';
 import { blogPostsData, blogCategories, BlogCategory } from '../data/blog';
 import { BlogPost } from '../types';
@@ -8,6 +8,8 @@ export const Blog: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<BlogCategory>('All');
   const [visibleCount, setVisibleCount] = useState<number>(3);
   const [activeArticle, setActiveArticle] = useState<BlogPost | null>(null);
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
 
   // Newsletter state
   const [newsletterEmail, setNewsletterEmail] = useState('');
@@ -22,6 +24,24 @@ export const Blog: React.FC = () => {
   const displayedPosts = useMemo(() => {
     return filteredPosts.slice(0, visibleCount);
   }, [filteredPosts, visibleCount]);
+
+  useEffect(() => {
+    if (!activeArticle) return;
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setActiveArticle(null);
+        lastTriggerRef.current?.focus();
+      }
+    };
+    const originalOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKey);
+    setTimeout(() => closeBtnRef.current?.focus(), 20);
+    return () => {
+      window.removeEventListener('keydown', handleKey);
+      document.body.style.overflow = originalOverflow;
+    };
+  }, [activeArticle]);
 
   const handleCategoryChange = (cat: BlogCategory) => {
     setSelectedCategory(cat);
@@ -44,7 +64,7 @@ export const Blog: React.FC = () => {
       return;
     }
 
-    setNewsletterNotice('Newsletter subscriptions will be activated in Phase 2.');
+    setNewsletterNotice('Newsletter subscriptions will be available in Phase 2.');
     setNewsletterEmail('');
   };
 
@@ -52,19 +72,25 @@ export const Blog: React.FC = () => {
     <section
       id="blog"
       aria-label="School News and Updates"
-      className="py-6 sm:py-8 md:py-10 px-4 sm:px-6 lg:px-8 bg-gray-50/70 scroll-mt-14"
+      className="section-padding bg-school-surface border-b border-school-border scroll-mt-16"
     >
-      <div className="max-w-6xl mx-auto">
-        {/* Section Heading - Compact */}
-        <SectionHeading
-          badge="Notice Board & Stories"
-          title="Latest News &"
-          highlight="Announcements"
-          description="Stay informed with school circulars, academic notices, ICT lab activities, and campus life at Chanho."
-        />
+      <div className="container-custom">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+          <SectionHeading
+            badge="Notice Board"
+            title="School News"
+            description="School circulars, academic updates, ICT lab activities, and campus events."
+            align="left"
+            className="mb-0 sm:mb-0"
+          />
 
-        {/* Client-Side Category Filters - Compact */}
-        <div className="flex flex-wrap items-center justify-center gap-1.5 mb-5 sm:mb-6">
+          <p className="text-xs text-school-muted font-light shrink-0" role="status" aria-live="polite">
+            Showing {displayedPosts.length} of {filteredPosts.length} posts
+          </p>
+        </div>
+
+        {/* Category Filters */}
+        <div className="flex flex-wrap items-center gap-2 mb-6" role="group" aria-label="Filter news by category">
           {blogCategories.map((cat) => {
             const isSelected = selectedCategory === cat;
             return (
@@ -72,10 +98,10 @@ export const Blog: React.FC = () => {
                 key={cat}
                 type="button"
                 onClick={() => handleCategoryChange(cat)}
-                className={`text-xs font-normal px-3 py-1 rounded-full transition-colors ${
+                className={`text-xs px-3.5 py-2 rounded-md border transition-colors duration-150 active:scale-[0.98] min-h-[38px] ${
                   isSelected
-                    ? 'bg-blue-600 text-white font-semibold shadow-2xs'
-                    : 'bg-white text-gray-700 border border-gray-200 hover:bg-gray-100'
+                    ? 'bg-school-primary text-white border-school-primary font-semibold'
+                    : 'bg-white text-school-body border-school-border font-normal hover:border-school-primary hover:text-school-primary'
                 }`}
                 aria-pressed={isSelected}
               >
@@ -85,85 +111,83 @@ export const Blog: React.FC = () => {
           })}
         </div>
 
-        {/* Blog Post Cards Grid - Compact */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 mb-6">
+        {/* Blog Grid (consistent 16:10 image ratio, crisp flat styling) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
           {displayedPosts.map((post) => (
             <article
               key={post.id}
-              className="bg-white rounded-xl border border-gray-200 shadow-soft hover:shadow-soft-md transition-all duration-200 flex flex-col justify-between overflow-hidden group"
+              className="flex flex-col justify-between bg-white border border-school-border rounded-lg overflow-hidden text-left"
             >
               <div>
-                {/* Featured Image */}
-                <div className="relative h-36 sm:h-40 overflow-hidden bg-gray-100">
+                <div className="aspect-[16/10] w-full overflow-hidden bg-slate-100 border-b border-school-border">
                   <img
                     src={post.image}
                     alt={post.imageAlt}
-                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    className="w-full h-full object-cover"
                     loading="lazy"
                   />
-                  <span className="absolute top-2 left-2 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-white/95 text-blue-700 shadow-2xs">
-                    {post.category}
-                  </span>
                 </div>
 
-                {/* Content */}
-                <div className="p-4">
-                  <div className="flex items-center gap-3 text-[11px] text-gray-500 mb-1.5 font-light">
-                    <span className="flex items-center gap-1">
-                      <Calendar className="w-3 h-3 text-gray-400" />
-                      {post.date}
+                <div className="p-4 sm:p-5">
+                  <div className="flex items-center justify-between gap-2 text-[11px] mb-2">
+                    <span className="font-semibold uppercase tracking-wider text-school-primary">
+                      {post.category}
                     </span>
-                    <span className="flex items-center gap-1">
-                      <Clock className="w-3 h-3 text-gray-400" />
+                    <span className="text-school-muted font-light flex items-center gap-1">
+                      <Clock className="w-3 h-3" strokeWidth={1.75} aria-hidden="true" />
                       {post.readTime}
                     </span>
                   </div>
 
-                  <h3 className="text-sm sm:text-base font-bold font-heading text-gray-900 group-hover:text-blue-600 transition-colors mb-1.5 line-clamp-2 leading-snug">
+                  <h3 className="text-base font-bold font-heading text-school-heading mb-2 line-clamp-2 leading-snug">
                     {post.title}
                   </h3>
 
-                  <p className="text-xs text-gray-600 font-light leading-relaxed line-clamp-2">
+                  <p className="text-xs sm:text-sm text-school-body font-light leading-relaxed line-clamp-2">
                     {post.excerpt}
                   </p>
                 </div>
               </div>
 
-              {/* Author & Read Action */}
-              <div className="px-4 pb-3.5 pt-2 border-t border-gray-100 flex items-center justify-between">
-                <span className="text-[11px] text-gray-600 font-light truncate max-w-[140px]">
-                  By {post.author.name}
+              <div className="px-4 sm:px-5 py-3 border-t border-school-border bg-school-surface flex items-center justify-between gap-2">
+                <span className="text-[11px] text-school-muted font-light flex items-center gap-1 truncate">
+                  <Calendar className="w-3 h-3 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                  <span className="truncate">{post.date}</span>
                 </span>
 
                 <button
                   type="button"
-                  onClick={() => setActiveArticle(post)}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 hover:text-blue-800 transition-colors"
+                  onClick={(e) => {
+                    lastTriggerRef.current = e.currentTarget;
+                    setActiveArticle(post);
+                  }}
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-school-primary hover:text-school-primary-hover interactive-btn shrink-0"
+                  aria-haspopup="dialog"
                 >
-                  <span>Read Notice</span>
-                  <ArrowRight className="w-3 h-3" />
+                  <span>Read</span>
+                  <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
                 </button>
               </div>
             </article>
           ))}
         </div>
 
-        {/* Show More Button */}
+        {/* Show More / Show Less */}
         {filteredPosts.length > 3 && (
-          <div className="text-center mb-6">
+          <div className="mb-8">
             {visibleCount < filteredPosts.length ? (
               <button
                 type="button"
                 onClick={() => setVisibleCount((prev) => prev + 3)}
-                className="px-4 py-1.5 rounded-md bg-white border border-gray-300 text-xs font-medium text-gray-700 hover:bg-gray-50 transition-colors shadow-2xs"
+                className="px-4 py-2 rounded-md bg-white border border-school-border text-xs font-semibold text-school-heading hover:border-school-primary hover:text-school-primary interactive-btn min-h-[40px]"
               >
-                Show More Stories ({filteredPosts.length - visibleCount} remaining)
+                Show More ({filteredPosts.length - visibleCount} remaining)
               </button>
             ) : (
               <button
                 type="button"
                 onClick={() => setVisibleCount(3)}
-                className="px-4 py-1.5 rounded-md bg-white border border-gray-300 text-xs font-medium text-gray-700 hover:bg-gray-50 transition-colors shadow-2xs"
+                className="px-4 py-2 rounded-md bg-white border border-school-border text-xs font-semibold text-school-heading hover:border-school-primary hover:text-school-primary interactive-btn min-h-[40px]"
               >
                 Show Less
               </button>
@@ -171,45 +195,58 @@ export const Blog: React.FC = () => {
           </div>
         )}
 
-        {/* Compact Newsletter Widget */}
-        <div className="bg-gray-900 text-white rounded-xl p-4 sm:p-5 shadow-soft flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="text-center md:text-left">
-            <h4 className="text-sm sm:text-base font-bold font-heading text-white">
-              Stay Connected with School Circulars
-            </h4>
-            <p className="text-xs text-gray-400 font-light mt-0.5">
-              Receive notifications about holidays, parent meetings, and exam schedules.
+        {/* School Circulars Newsletter Bar (Clean flat surface) */}
+        <div className="pt-6 border-t border-school-border flex flex-col md:flex-row md:items-center justify-between gap-4 text-left">
+          <div>
+            <h3 className="text-base font-bold font-heading text-school-heading">
+              School Circulars
+            </h3>
+            <p className="text-xs sm:text-sm text-school-muted font-light mt-0.5">
+              Holiday notices, parent meetings, and exam schedules.
             </p>
           </div>
 
-          <form onSubmit={handleNewsletterSubmit} className="flex gap-2 w-full md:w-auto">
-            <label htmlFor="newsletter-email" className="sr-only">Email address</label>
-            <input
-              id="newsletter-email"
-              type="email"
-              value={newsletterEmail}
-              onChange={(e) => {
-                setNewsletterEmail(e.target.value);
-                if (newsletterError) setNewsletterError(null);
-              }}
-              placeholder="Enter parent email address"
-              className="px-3 py-1.5 rounded-md bg-gray-800 border border-gray-700 text-xs text-white placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-blue-500 w-full sm:w-60"
-            />
-            <button
-              type="submit"
-              className="px-3.5 py-1.5 rounded-md bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs transition-colors shrink-0"
-            >
-              Subscribe
-            </button>
-          </form>
-        </div>
+          <div className="w-full md:w-auto">
+            <form onSubmit={handleNewsletterSubmit} noValidate className="flex flex-col sm:flex-row gap-2">
+              <label htmlFor="newsletter-email" className="sr-only">Email address</label>
+              <input
+                id="newsletter-email"
+                type="email"
+                inputMode="email"
+                autoComplete="email"
+                enterKeyHint="send"
+                value={newsletterEmail}
+                onChange={(e) => {
+                  setNewsletterEmail(e.target.value);
+                  if (newsletterError) setNewsletterError(null);
+                  if (newsletterNotice) setNewsletterNotice(null);
+                }}
+                placeholder="Parent email address"
+                aria-invalid={newsletterError ? 'true' : 'false'}
+                className="px-3.5 py-2.5 rounded-md bg-white border border-school-border text-sm text-school-heading placeholder-school-muted focus:border-school-primary w-full sm:w-64 min-h-[42px]"
+              />
+              <button
+                type="submit"
+                className="px-5 py-2.5 rounded-md bg-school-primary hover:bg-school-primary-hover text-white font-semibold text-xs interactive-btn shrink-0 min-h-[42px]"
+              >
+                Subscribe
+              </button>
+            </form>
 
-        {newsletterNotice && (
-          <p className="mt-2 text-center text-xs text-blue-700 font-light flex items-center justify-center gap-1">
-            <Info className="w-3.5 h-3.5" />
-            {newsletterNotice}
-          </p>
-        )}
+            {newsletterError && (
+              <p role="alert" className="mt-1.5 text-xs text-school-error flex items-center gap-1">
+                <AlertCircle className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                {newsletterError}
+              </p>
+            )}
+            {newsletterNotice && (
+              <p role="status" aria-live="polite" className="mt-1.5 text-xs text-school-primary flex items-center gap-1">
+                <Info className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                {newsletterNotice}
+              </p>
+            )}
+          </div>
+        </div>
       </div>
 
       {/* Full Article Modal */}
@@ -217,23 +254,31 @@ export const Blog: React.FC = () => {
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-fadeIn"
-          onClick={() => setActiveArticle(null)}
+          aria-labelledby="article-modal-title"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/55"
+          onClick={() => {
+            setActiveArticle(null);
+            lastTriggerRef.current?.focus();
+          }}
         >
           <div
-            className="bg-white rounded-xl max-w-lg w-full p-5 shadow-2xl border border-gray-100 relative max-h-[85vh] overflow-y-auto"
+            className="bg-white rounded-lg max-w-lg w-full p-5 sm:p-6 border border-school-border relative max-h-[88dvh] overflow-y-auto text-left"
             onClick={(e) => e.stopPropagation()}
           >
             <button
+              ref={closeBtnRef}
               type="button"
-              onClick={() => setActiveArticle(null)}
-              className="absolute top-3.5 right-3.5 p-1 rounded-full text-gray-400 hover:text-gray-600 hover:bg-gray-100"
-              aria-label="Close dialog"
+              onClick={() => {
+                setActiveArticle(null);
+                lastTriggerRef.current?.focus();
+              }}
+              className="absolute top-3.5 right-3.5 p-1.5 rounded-md text-school-muted hover:text-school-heading hover:bg-school-surface interactive-btn"
+              aria-label="Close article"
             >
-              <X className="w-4 h-4" />
+              <X className="w-4 h-4" strokeWidth={1.75} />
             </button>
 
-            <div className="h-40 rounded-lg overflow-hidden mb-3 bg-gray-100">
+            <div className="aspect-[16/9] rounded-lg overflow-hidden mb-4 bg-slate-100 border border-school-border mt-4 sm:mt-0">
               <img
                 src={activeArticle.image}
                 alt={activeArticle.imageAlt}
@@ -241,36 +286,40 @@ export const Blog: React.FC = () => {
               />
             </div>
 
-            <div className="flex items-center gap-2 text-[11px] text-gray-500 mb-1.5 font-light">
-              <span className="px-2 py-0.5 rounded bg-blue-50 text-blue-700 font-bold uppercase tracking-wider text-[10px]">
+            <div className="flex flex-wrap items-center gap-2 text-xs text-school-muted mb-1.5 font-light">
+              <span className="font-semibold uppercase tracking-wider text-school-primary text-[11px]">
                 {activeArticle.category}
               </span>
+              <span>·</span>
               <span>{activeArticle.date}</span>
-              <span>•</span>
+              <span>·</span>
               <span>{activeArticle.readTime}</span>
             </div>
 
-            <h2 className="text-lg font-bold font-heading text-gray-900 mb-2 leading-snug">
+            <h2 id="article-modal-title" className="text-lg sm:text-xl font-bold font-heading text-school-heading mb-1 leading-snug">
               {activeArticle.title}
             </h2>
 
-            <p className="text-xs text-gray-500 font-light mb-4 pb-2 border-b border-gray-100">
-              Published by {activeArticle.author.name} ({activeArticle.author.role})
+            <p className="text-xs text-school-muted font-light mb-4 pb-3 border-b border-school-border">
+              By {activeArticle.author.name}, {activeArticle.author.role}
             </p>
 
-            <div className="space-y-2.5 text-xs sm:text-sm text-gray-700 font-light leading-relaxed">
+            <div className="space-y-3 text-sm text-school-body font-light leading-relaxed">
               {activeArticle.content.map((p, i) => (
                 <p key={i}>{p}</p>
               ))}
             </div>
 
-            <div className="mt-5 pt-3 border-t border-gray-100 flex justify-end">
+            <div className="mt-6 pt-4 border-t border-school-border flex justify-end">
               <button
                 type="button"
-                onClick={() => setActiveArticle(null)}
-                className="px-3.5 py-1.5 text-xs font-semibold rounded-md bg-gray-900 text-white hover:bg-gray-800"
+                onClick={() => {
+                  setActiveArticle(null);
+                  lastTriggerRef.current?.focus();
+                }}
+                className="px-4 py-2 text-xs font-semibold rounded-md bg-school-heading text-white hover:bg-slate-800 interactive-btn min-h-[40px]"
               >
-                Close
+                Close Article
               </button>
             </div>
           </div>

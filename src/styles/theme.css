@@ -1,31 +1,41 @@
 :root {
-  --color-primary: #2563EB;
-  --color-primary-hover: #1D4ED8;
-  --color-blue-light: #EFF6FF;
-  --color-indigo-light: #E0E7FF;
-  --color-heading: #111827;
-  --color-body: #374151;
-  --color-secondary: #6B7280;
-  --color-bg-light: #F9FAFB;
-  --color-border: #E5E7EB;
+  --color-primary: #1D4ED8;
+  --color-primary-hover: #1E40AF;
+  --color-primary-soft: #EFF6FF;
+  --color-heading: #0F172A;
+  --color-body: #334155;
+  --color-muted: #64748B;
+  --color-surface: #F8FAFC;
+  --color-border: #E2E8F0;
   --color-white: #FFFFFF;
-  --color-footer: #111827;
-  --color-footer-muted: #D1D5DB;
+  --color-footer: #0F172A;
+  --color-footer-muted: #CBD5E1;
+  --color-error: #DC2626;
 }
 
-/* Smooth scrolling with fixed nav offset */
+/* Smooth scrolling with fixed navigation offset */
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 60px;
+  scroll-padding-top: 64px;
 }
 
-/* Accessible focus styles */
+/* Keep focused inputs visible above mobile soft keyboards */
+input,
+select,
+textarea,
+button,
+a {
+  scroll-margin-top: 84px;
+  scroll-margin-bottom: 120px;
+}
+
+/* Consistent accessible focus ring for keyboard navigation */
 :focus-visible {
-  outline: 2px solid #2563EB;
+  outline: 2px solid var(--color-primary);
   outline-offset: 2px;
 }
 
-/* Reduced motion preference */
+/* Respect reduced motion preferences */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

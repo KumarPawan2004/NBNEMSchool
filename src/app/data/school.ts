@@ -28,7 +28,7 @@ export const schoolConfig: SchoolConfig = {
   additionalLanguages: ['Hindi', 'Sanskrit'],
   classesOffered: 'Nursery to Class VIII',
   building: 'Private School Building (Two Blocks, ~28 Classrooms)',
-  logo: '/school-logo.svg',
+  logo: '/school-logo.jpg',
 
   // Location & Administrative Details
   address: 'Rajiv Nagar, Chatwal, Chanho, Ranchi, Jharkhand, India – 835214',

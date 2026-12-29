@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { CheckCircle, Clock, ChevronDown, ChevronUp, ArrowRight, X } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { Check, Clock, ChevronDown, ChevronUp, ArrowRight, X } from 'lucide-react';
 import { SectionHeading } from './SectionHeading';
 import { classesData } from '../data/classes';
 import { schoolConfig } from '../data/school';
@@ -8,99 +8,123 @@ import { SchoolProgram } from '../types';
 export const Classes: React.FC = () => {
   const [selectedProgram, setSelectedProgram] = useState<SchoolProgram | null>(null);
   const [expandedId, setExpandedId] = useState<string | null>(null);
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
 
   const toggleExpand = (id: string) => {
     setExpandedId((prev) => (prev === id ? null : id));
   };
 
+  useEffect(() => {
+    if (!selectedProgram) return;
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setSelectedProgram(null);
+        lastTriggerRef.current?.focus();
+      }
+    };
+    const originalOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKey);
+    setTimeout(() => closeBtnRef.current?.focus(), 20);
+    return () => {
+      window.removeEventListener('keydown', handleKey);
+      document.body.style.overflow = originalOverflow;
+    };
+  }, [selectedProgram]);
+
   return (
     <section
       id="classes"
       aria-label="Academic Classes and Curriculum"
-      className="py-6 sm:py-8 md:py-10 px-4 sm:px-6 lg:px-8 bg-gray-50/70 scroll-mt-14"
+      className="section-padding bg-school-surface border-b border-school-border scroll-mt-16"
     >
-      <div className="max-w-6xl mx-auto">
-        {/* Section Heading - Compact */}
+      <div className="container-custom">
         <SectionHeading
           badge="Nursery to Class VIII"
-          title="Classes &"
-          highlight="Academic Programs"
-          description="English Medium curriculum with Hindi and Sanskrit language instruction, designed for foundational clarity and disciplined growth."
+          title="Classes & Programs"
+          description="English medium instruction paired with Hindi and Sanskrit for foundational clarity and disciplined growth."
+          align="left"
         />
 
-        {/* 3 Program Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 mb-6">
+        {/* Three Clean Flat Columns */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
           {classesData.map((program) => {
             const isExpanded = expandedId === program.id;
 
             return (
               <div
                 key={program.id}
-                className="bg-white rounded-xl border border-gray-200 shadow-soft hover:shadow-soft-md transition-all flex flex-col justify-between overflow-hidden"
+                className="bg-white border border-school-border rounded-lg flex flex-col justify-between text-left"
               >
-                <div className="p-4 sm:p-5">
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200">
+                <div className="p-5">
+                  <div className="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-100">
+                    <span className="text-xs font-semibold text-school-primary">
                       {program.grades}
                     </span>
-                    <span className="text-[11px] text-gray-500 font-light">
+                    <span className="text-[11px] text-school-muted font-light">
                       {program.ages}
                     </span>
                   </div>
 
-                  <h3 className="text-base sm:text-lg font-bold font-heading text-gray-900 mb-1.5">
+                  <h3 className="text-lg font-bold font-heading text-school-heading mb-2">
                     {program.title}
                   </h3>
 
-                  <p className="text-xs text-gray-600 font-light leading-relaxed mb-4">
+                  <p className="text-sm text-school-body font-light leading-relaxed mb-4">
                     {program.description}
                   </p>
 
-                  {/* Program Highlights */}
-                  <div className="border-t border-gray-100 pt-3">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-gray-500 block mb-2">
-                      Key Highlights:
-                    </span>
-                    <ul className="space-y-1.5">
-                      {program.highlights.map((h, idx) => (
-                        <li key={idx} className="flex items-start gap-1.5 text-xs text-gray-700 font-light">
-                          <CheckCircle className="w-3.5 h-3.5 text-blue-600 shrink-0 mt-0.5" />
-                          <span>{h}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-school-muted mb-2">
+                    Highlights
+                  </p>
+                  <ul className="space-y-1.5">
+                    {program.highlights.map((h, idx) => (
+                      <li key={idx} className="flex items-start gap-2 text-xs sm:text-sm text-school-body font-light">
+                        <Check className="w-4 h-4 text-school-primary shrink-0 mt-0.5" strokeWidth={1.75} aria-hidden="true" />
+                        <span>{h}</span>
+                      </li>
+                    ))}
+                  </ul>
 
-                  {/* Expandable details */}
                   {isExpanded && (
-                    <div className="pt-3 border-t border-gray-100 mt-3 text-xs bg-gray-50 -mx-4 -mb-4 p-4">
-                      <p className="text-gray-700 font-light mb-2">{program.curriculumOverview}</p>
-                      <div className="flex items-center gap-1.5 text-gray-600 text-[11px]">
-                        <Clock className="w-3.5 h-3.5 text-blue-600" />
-                        <span>Daily Schedule: {program.schedule}</span>
+                    <div className="pt-3 mt-4 border-t border-school-border text-xs space-y-2">
+                      <p className="text-school-body font-light leading-relaxed">
+                        {program.curriculumOverview}
+                      </p>
+                      <div className="flex items-center gap-1.5 text-school-heading font-medium">
+                        <Clock className="w-3.5 h-3.5 text-school-primary shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                        <span>{program.schedule}</span>
                       </div>
                     </div>
                   )}
                 </div>
 
-                {/* Footer Actions */}
-                <div className="p-4 pt-2 border-t border-gray-100 flex items-center justify-between gap-2">
+                <div className="px-5 py-3 border-t border-school-border bg-school-surface flex items-center justify-between gap-3 rounded-b-lg">
                   <button
                     type="button"
                     onClick={() => toggleExpand(program.id)}
-                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-gray-600 hover:text-gray-900"
+                    aria-expanded={isExpanded}
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-school-body hover:text-school-primary interactive-btn py-1"
                   >
-                    <span>{isExpanded ? 'Hide' : 'Details'}</span>
-                    {isExpanded ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
+                    <span>{isExpanded ? 'Hide Details' : 'Details'}</span>
+                    {isExpanded ? (
+                      <ChevronUp className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
+                    ) : (
+                      <ChevronDown className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
+                    )}
                   </button>
 
                   <button
                     type="button"
-                    onClick={() => setSelectedProgram(program)}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 transition-colors"
+                    onClick={(e) => {
+                      lastTriggerRef.current = e.currentTarget;
+                      setSelectedProgram(program);
+                    }}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-school-primary text-white text-xs font-semibold hover:bg-school-primary-hover interactive-btn"
                   >
                     <span>Overview</span>
-                    <ArrowRight className="w-3 h-3" />
+                    <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
                   </button>
                 </div>
               </div>
@@ -108,21 +132,14 @@ export const Classes: React.FC = () => {
           })}
         </div>
 
-        {/* Classes List Badge Bar */}
-        <div className="bg-white rounded-xl border border-gray-200 p-3 sm:p-4 text-center">
-          <span className="text-xs font-semibold text-gray-800 block mb-2">
-            All Grades Offered at Nav Bharat Nirman English Medium School:
+        {/* Grades Offered — clean flat inline strip */}
+        <div className="pt-5 border-t border-school-border flex flex-col sm:flex-row sm:items-center gap-3 text-left">
+          <span className="text-xs font-semibold uppercase tracking-wider text-school-muted shrink-0">
+            Grades Offered:
           </span>
-          <div className="flex flex-wrap items-center justify-center gap-1.5">
-            {schoolConfig.classesList.map((cls, idx) => (
-              <span
-                key={idx}
-                className="px-2.5 py-1 rounded text-xs bg-gray-100 text-gray-800 font-normal border border-gray-200"
-              >
-                {cls}
-              </span>
-            ))}
-          </div>
+          <p className="text-sm text-school-heading font-light leading-relaxed">
+            {schoolConfig.classesList.join(' · ')}
+          </p>
         </div>
       </div>
 
@@ -131,43 +148,47 @@ export const Classes: React.FC = () => {
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-fadeIn"
-          onClick={() => setSelectedProgram(null)}
+          aria-labelledby="program-dialog-title"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50"
+          onClick={() => {
+            setSelectedProgram(null);
+            lastTriggerRef.current?.focus();
+          }}
         >
           <div
-            className="bg-white rounded-xl max-w-md w-full p-5 shadow-xl border border-gray-100 relative"
+            className="bg-white rounded-lg max-w-md w-full p-5 sm:p-6 border border-school-border relative text-left"
             onClick={(e) => e.stopPropagation()}
           >
             <button
+              ref={closeBtnRef}
               type="button"
-              onClick={() => setSelectedProgram(null)}
-              className="absolute top-3.5 right-3.5 p-1 rounded-full text-gray-400 hover:text-gray-600"
-              aria-label="Close"
+              onClick={() => {
+                setSelectedProgram(null);
+                lastTriggerRef.current?.focus();
+              }}
+              className="absolute top-3.5 right-3.5 p-1.5 rounded-md text-school-muted hover:text-school-heading hover:bg-school-surface interactive-btn"
+              aria-label="Close dialog"
             >
-              <X className="w-4 h-4" />
+              <X className="w-4 h-4" strokeWidth={1.75} />
             </button>
 
-            <div className="flex items-center gap-2 mb-2">
-              <span className="text-xs font-bold px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200">
-                {selectedProgram.grades}
-              </span>
-              <span className="text-xs text-gray-500 font-light">
-                {selectedProgram.ages}
-              </span>
-            </div>
-
-            <h3 className="text-lg font-bold font-heading text-gray-900 mb-2">
+            <p className="text-xs font-semibold text-school-primary mb-1">
+              {selectedProgram.grades} • {selectedProgram.ages}
+            </p>
+            <h3 id="program-dialog-title" className="text-xl font-bold font-heading text-school-heading mb-2 pr-6">
               {selectedProgram.title}
             </h3>
 
-            <p className="text-xs text-gray-600 font-light leading-relaxed mb-4">
+            <p className="text-sm text-school-body font-light leading-relaxed mb-4">
               {selectedProgram.description}
             </p>
 
-            <div className="bg-gray-50 rounded-lg p-3 border border-gray-200 mb-4 text-xs">
-              <p className="text-gray-700 font-light mb-2">{selectedProgram.curriculumOverview}</p>
-              <div className="flex items-center gap-1.5 text-blue-700 font-medium">
-                <Clock className="w-3.5 h-3.5" />
+            <div className="border-t border-b border-school-border py-3 mb-5 text-sm space-y-2">
+              <p className="text-school-body font-light leading-relaxed">
+                {selectedProgram.curriculumOverview}
+              </p>
+              <div className="flex items-center gap-1.5 text-school-primary font-medium text-xs">
+                <Clock className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
                 <span>Class Timing: {selectedProgram.schedule}</span>
               </div>
             </div>
@@ -175,21 +196,25 @@ export const Classes: React.FC = () => {
             <div className="flex justify-end gap-2">
               <button
                 type="button"
-                onClick={() => setSelectedProgram(null)}
-                className="px-3 py-1.5 rounded border border-gray-300 text-xs font-medium text-gray-700 hover:bg-gray-50"
+                onClick={() => {
+                  setSelectedProgram(null);
+                  lastTriggerRef.current?.focus();
+                }}
+                className="px-4 py-2 rounded-md border border-school-border text-xs font-semibold text-school-heading hover:bg-school-surface interactive-btn"
               >
                 Close
               </button>
               <a
                 href="#contact"
-                onClick={() => {
+                onClick={(e) => {
+                  e.preventDefault();
                   setSelectedProgram(null);
                   const el = document.getElementById('contact');
-                  if (el) window.scrollTo({ top: el.offsetTop - 60, behavior: 'smooth' });
+                  if (el) window.scrollTo({ top: el.offsetTop - 64, behavior: 'smooth' });
                 }}
-                className="px-3.5 py-1.5 rounded bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700"
+                className="px-4 py-2 rounded-md bg-school-primary text-white text-xs font-semibold hover:bg-school-primary-hover interactive-btn"
               >
-                Inquire for Admission
+                Admission Inquiry
               </a>
             </div>
           </div>

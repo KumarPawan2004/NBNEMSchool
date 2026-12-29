@@ -18,7 +18,7 @@ export const staffData: StaffMember[] = [
     department: 'Administration',
     email: 'respondent@nbnschool.edu.in',
     phone: '+91 94311 00001',
-    avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600&auto=format&fit=crop&q=80',
+    avatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=600&auto=format&fit=crop&q=80',
     bio: 'Oversees school governance, government coordination, admissions, and campus operations in Chanho.',
   },
   {

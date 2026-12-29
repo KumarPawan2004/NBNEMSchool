@@ -8,18 +8,19 @@ export default {
     extend: {
       colors: {
         school: {
-          blue: '#2563EB',
-          'blue-hover': '#1D4ED8',
-          'blue-light': '#EFF6FF',
-          'indigo-light': '#E0E7FF',
-          heading: '#111827',
-          body: '#374151',
-          secondary: '#6B7280',
-          bgLight: '#F9FAFB',
-          border: '#E5E7EB',
-          footer: '#111827',
-          'footer-muted': '#D1D5DB',
-        }
+          primary: '#1D4ED8',
+          'primary-hover': '#1E40AF',
+          'primary-soft': '#EFF6FF',
+          heading: '#0F172A',
+          body: '#334155',
+          muted: '#64748B',
+          surface: '#F8FAFC',
+          border: '#E2E8F0',
+          white: '#FFFFFF',
+          footer: '#0F172A',
+          'footer-muted': '#CBD5E1',
+          error: '#DC2626',
+        },
       },
       fontFamily: {
         serif: ['"Source Serif 4"', 'Georgia', 'serif'],
@@ -32,12 +33,6 @@ export default {
         semibold: '600',
         bold: '700',
       },
-      boxShadow: {
-        'soft-sm': '0 1px 2px 0 rgba(0, 0, 0, 0.04)',
-        'soft': '0 2px 4px 0 rgba(0, 0, 0, 0.05)',
-        'soft-md': '0 4px 6px -1px rgba(0, 0, 0, 0.07)',
-        'soft-lg': '0 8px 12px -2px rgba(0, 0, 0, 0.07)',
-      }
     },
   },
   plugins: [],

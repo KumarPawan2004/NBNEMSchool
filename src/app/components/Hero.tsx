@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, Award, ChevronDown } from 'lucide-react';
+import { ArrowRight, ChevronDown } from 'lucide-react';
 import { schoolConfig } from '../data/school';
 
 export const Hero: React.FC = () => {
@@ -7,7 +7,7 @@ export const Hero: React.FC = () => {
     e.preventDefault();
     const element = document.getElementById(id);
     if (element) {
-      const navHeight = 60;
+      const navHeight = 64;
       const targetPosition = element.getBoundingClientRect().top + window.scrollY - navHeight;
       window.scrollTo({
         top: targetPosition,
@@ -20,98 +20,106 @@ export const Hero: React.FC = () => {
     <section
       id="home"
       aria-label="Welcome and Introduction"
-      className="relative min-h-[calc(100vh-60px)] flex flex-col justify-between pt-16 sm:pt-20 pb-4 sm:pb-6 bg-gradient-to-b from-blue-50/80 via-white to-white border-b border-gray-100 overflow-hidden"
+      className="min-h-[calc(100dvh-64px)] flex flex-col justify-between pt-20 pb-5 bg-school-surface border-b border-school-border"
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full my-auto py-2 sm:py-4">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-          {/* Left Column: Heading & Information */}
-          <div className="lg:col-span-7 flex flex-col items-start">
-            {/* Eyebrow */}
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-blue-200 text-[11px] font-semibold text-blue-800 shadow-2xs mb-3">
-              <Award className="w-3.5 h-3.5 text-blue-600" />
-              <span>Est. {schoolConfig.established} • Rajiv Nagar, Chanho, Ranchi</span>
+      <div className="container-custom px-4 sm:px-6 lg:px-8 w-full my-auto py-4">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          {/* Left Column: Official Brand & Intro */}
+          <div className="lg:col-span-7 flex flex-col items-start text-left">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white border border-school-border p-0.5 shrink-0 overflow-hidden">
+                <img
+                  src={schoolConfig.logo}
+                  alt={`${schoolConfig.name} official emblem`}
+                  className="w-full h-full object-contain"
+                />
+              </div>
+              <div className="text-left">
+                <p className="text-[11px] font-semibold uppercase tracking-widest text-school-primary">
+                  Est. {schoolConfig.established} • {schoolConfig.schoolType}
+                </p>
+                <p className="text-xs text-school-muted font-light">
+                  Rajiv Nagar, Chatwal, Chanho, Ranchi
+                </p>
+              </div>
             </div>
 
-            {/* Main Heading */}
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold font-heading text-gray-900 tracking-tight leading-tight mb-2.5">
-              {schoolConfig.name}
+            <h1 className="text-2xl sm:text-3xl lg:text-[40px] font-bold font-heading text-school-heading tracking-tight leading-[1.18] mb-3">
+              Nav Bharat Nirman
+              <span className="block text-school-primary mt-0.5">English Medium School</span>
             </h1>
 
-            <p className="text-xs sm:text-sm text-blue-700 font-semibold mb-3">
-              Co-Educational English Medium School • {schoolConfig.classesOffered}
+            <p className="text-sm text-school-body font-light leading-relaxed mb-6 max-w-xl">
+              {schoolConfig.vision} Classes offered from {schoolConfig.classesOffered} with Hindi and Sanskrit language instruction.
             </p>
 
-            {/* Description */}
-            <p className="text-xs sm:text-sm text-gray-600 font-light leading-relaxed mb-5 max-w-xl">
-              {schoolConfig.vision} Providing quality education, modern computer ICT training, and character building in a rural campus setting.
-            </p>
-
-            {/* Single Action Button (View Classes & Programs) */}
-            <div className="flex items-center gap-2.5 w-full sm:w-auto mb-6">
+            {/* Primary CTA */}
+            <div className="flex items-center gap-3 mb-8">
               <a
                 href="#classes"
                 onClick={(e) => handleScrollTo(e, 'classes')}
-                className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-md bg-blue-600 text-white font-semibold text-xs shadow-xs hover:bg-blue-700 transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-school-primary text-white font-semibold text-xs sm:text-sm hover:bg-school-primary-hover interactive-btn min-h-[42px]"
               >
-                <span>View Classes & Programs</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <span>Explore Classes</span>
+                <ArrowRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
               </a>
             </div>
 
-            {/* 4 Compact Stat Pills */}
-            <div className="w-full grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
-              <div className="bg-white p-2.5 rounded-lg border border-gray-200 shadow-2xs">
-                <span className="text-lg sm:text-xl font-bold font-heading text-blue-600 block">320+</span>
-                <span className="text-[10px] text-gray-600 font-light block leading-tight">Students (Co-Ed)</span>
+            {/* Clean Typographic Stat Row (No boxed rounded cards) */}
+            <div className="w-full grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-4 pt-5 border-t border-school-border">
+              <div className="text-left">
+                <span className="text-xl sm:text-2xl font-bold font-heading text-school-heading tabular-nums block">320+</span>
+                <span className="text-xs text-school-muted font-light">Students</span>
               </div>
-              <div className="bg-white p-2.5 rounded-lg border border-gray-200 shadow-2xs">
-                <span className="text-lg sm:text-xl font-bold font-heading text-blue-600 block">26</span>
-                <span className="text-[10px] text-gray-600 font-light block leading-tight">Faculty Members</span>
+              <div className="text-left">
+                <span className="text-xl sm:text-2xl font-bold font-heading text-school-heading tabular-nums block">26</span>
+                <span className="text-xs text-school-muted font-light">Teachers</span>
               </div>
-              <div className="bg-white p-2.5 rounded-lg border border-gray-200 shadow-2xs">
-                <span className="text-lg sm:text-xl font-bold font-heading text-blue-600 block">Nursery–VIII</span>
-                <span className="text-[10px] text-gray-600 font-light block leading-tight">English Medium</span>
+              <div className="text-left">
+                <span className="text-xl sm:text-2xl font-bold font-heading text-school-heading tabular-nums block">Nur–VIII</span>
+                <span className="text-xs text-school-muted font-light">Classes</span>
               </div>
-              <div className="bg-white p-2.5 rounded-lg border border-gray-200 shadow-2xs">
-                <span className="text-lg sm:text-xl font-bold font-heading text-blue-600 block">28</span>
-                <span className="text-[10px] text-gray-600 font-light block leading-tight">Classrooms & ICT</span>
+              <div className="text-left">
+                <span className="text-xl sm:text-2xl font-bold font-heading text-school-heading tabular-nums block">28</span>
+                <span className="text-xs text-school-muted font-light">Classrooms</span>
               </div>
             </div>
           </div>
 
-          {/* Right Column: Campus Photo Card */}
+          {/* Right Column: Clean Campus Photo Frame */}
           <div className="lg:col-span-5">
-            <div className="relative rounded-xl overflow-hidden shadow-soft border border-gray-200 aspect-16/10">
-              <img
-                src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=800&auto=format&fit=crop&q=80"
-                alt="Nav Bharat Nirman English Medium School campus and building in Chanho"
-                className="w-full h-full object-cover"
-                loading="eager"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-gray-950/70 via-transparent to-transparent" />
-              <div className="absolute bottom-3 left-3 right-3 text-white">
-                <span className="inline-block px-2 py-0.5 rounded bg-blue-600 text-[10px] font-bold uppercase tracking-wider mb-0.5">
-                  Rural Campus • Rajiv Nagar
-                </span>
-                <p className="text-xs font-semibold">
-                  Spacious private building with solar power, playground & ICT lab
-                </p>
+            <figure className="overflow-hidden rounded-lg border border-school-border bg-white">
+              <div className="aspect-[16/10] w-full overflow-hidden bg-slate-100">
+                <img
+                  src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=900&auto=format&fit=crop&q=80"
+                  alt="Nav Bharat Nirman English Medium School campus building in Chanho"
+                  className="w-full h-full object-cover"
+                  loading="eager"
+                />
               </div>
-            </div>
+              <figcaption className="px-4 py-3 text-left border-t border-school-border bg-white">
+                <p className="text-xs font-semibold text-school-heading">
+                  Rural Campus • Two Private Building Blocks
+                </p>
+                <p className="text-[11px] text-school-muted font-light mt-0.5">
+                  Solar power, library, playground, and ICT computer lab.
+                </p>
+              </figcaption>
+            </figure>
           </div>
         </div>
       </div>
 
-      {/* Bottom Scroll Indicator - Anchors hero to full viewport cleanly */}
-      <div className="w-full text-center pb-1">
+      {/* Bottom Scroll Cue */}
+      <div className="w-full text-center pt-2">
         <a
           href="#about"
           onClick={(e) => handleScrollTo(e, 'about')}
-          className="inline-flex flex-col items-center gap-0.5 text-[11px] text-gray-400 hover:text-blue-600 transition-colors"
-          aria-label="Scroll to About Section"
+          className="inline-flex flex-col items-center gap-0.5 text-school-muted hover:text-school-primary transition-colors duration-150 py-1 px-3 rounded-md interactive-btn"
+          aria-label="Scroll to About section"
         >
-          <span className="font-light tracking-wide text-[10px] uppercase">Explore School</span>
-          <ChevronDown className="w-4 h-4 animate-bounce text-blue-500" />
+          <span className="font-light tracking-wider text-[10px] uppercase">About School</span>
+          <ChevronDown className="w-4 h-4 text-school-primary" strokeWidth={1.75} aria-hidden="true" />
         </a>
       </div>
     </section>

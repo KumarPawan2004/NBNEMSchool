@@ -1,4 +1,4 @@
-import React, { useEffect, useCallback } from 'react';
+import React, { useEffect, useCallback, useRef } from 'react';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { GalleryImage } from '../types';
 
@@ -19,17 +19,16 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({
 }) => {
   const currentImage = images[currentIndex];
   const total = images.length;
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
 
   const handlePrev = useCallback(() => {
     if (total === 0) return;
-    const newIndex = (currentIndex - 1 + total) % total;
-    onNavigate(newIndex);
+    onNavigate((currentIndex - 1 + total) % total);
   }, [currentIndex, total, onNavigate]);
 
   const handleNext = useCallback(() => {
     if (total === 0) return;
-    const newIndex = (currentIndex + 1) % total;
-    onNavigate(newIndex);
+    onNavigate((currentIndex + 1) % total);
   }, [currentIndex, total, onNavigate]);
 
   useEffect(() => {
@@ -45,11 +44,11 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({
       }
     };
 
-    // Lock body scroll when modal is open
     const originalOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-
     window.addEventListener('keydown', handleKeyDown);
+    setTimeout(() => closeBtnRef.current?.focus(), 20);
+
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
       document.body.style.overflow = originalOverflow;
@@ -62,62 +61,64 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Image gallery fullscreen preview"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-md p-4 md:p-8 animate-fadeIn"
+      aria-label={`Image preview: ${currentImage.title}`}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/92 p-4 md:p-8"
       onClick={(e) => {
-        if (e.target === e.currentTarget) {
-          onClose();
-        }
+        if (e.target === e.currentTarget) onClose();
       }}
     >
-      {/* Top Bar with Counter and Close Button */}
+      {/* Top Bar */}
       <div className="absolute top-4 left-4 right-4 flex items-center justify-between text-white z-10">
-        <div className="bg-black/50 backdrop-blur-sm px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium tracking-wide border border-white/10">
-          <span className="font-bold text-blue-400">{currentIndex + 1}</span> / {total}
+        <div
+          className="px-3 py-1.5 rounded-md bg-slate-900 border border-slate-700 text-xs font-medium tabular-nums"
+          role="status"
+          aria-live="polite"
+        >
+          {currentIndex + 1} / {total}
         </div>
         <button
+          ref={closeBtnRef}
           type="button"
           onClick={onClose}
-          aria-label="Close image lightbox (Escape)"
-          className="p-2.5 rounded-full bg-white/10 hover:bg-white/20 active:bg-white/30 text-white transition-all focus:outline-none focus:ring-2 focus:ring-white/50"
+          aria-label="Close image preview (Escape)"
+          className="p-2.5 rounded-md bg-slate-900 border border-slate-700 hover:bg-slate-800 text-white interactive-btn min-w-[42px] min-h-[42px] flex items-center justify-center"
         >
-          <X className="w-6 h-6" />
+          <X className="w-5 h-5" strokeWidth={1.75} />
         </button>
       </div>
 
-      {/* Navigation: Previous */}
+      {/* Previous */}
       <button
         type="button"
         onClick={handlePrev}
         aria-label="Previous image (Left arrow)"
-        className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 p-3 rounded-full bg-black/60 hover:bg-black/80 text-white transition-all border border-white/10 focus:outline-none focus:ring-2 focus:ring-blue-500 z-10 active:scale-95"
+        className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 p-2.5 rounded-md bg-slate-900 border border-slate-700 hover:bg-slate-800 text-white interactive-btn z-10 min-w-[42px] min-h-[42px] flex items-center justify-center"
       >
-        <ChevronLeft className="w-6 h-6" />
+        <ChevronLeft className="w-5 h-5" strokeWidth={1.75} />
       </button>
 
-      {/* Navigation: Next */}
+      {/* Next */}
       <button
         type="button"
         onClick={handleNext}
         aria-label="Next image (Right arrow)"
-        className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 p-3 rounded-full bg-black/60 hover:bg-black/80 text-white transition-all border border-white/10 focus:outline-none focus:ring-2 focus:ring-blue-500 z-10 active:scale-95"
+        className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 p-2.5 rounded-md bg-slate-900 border border-slate-700 hover:bg-slate-800 text-white interactive-btn z-10 min-w-[42px] min-h-[42px] flex items-center justify-center"
       >
-        <ChevronRight className="w-6 h-6" />
+        <ChevronRight className="w-5 h-5" strokeWidth={1.75} />
       </button>
 
-      {/* Main Image Container */}
-      <div className="max-w-5xl max-h-[85vh] flex flex-col items-center justify-center relative select-none">
+      {/* Image & Caption */}
+      <div className="max-w-4xl max-h-[85vh] flex flex-col items-center justify-center select-none">
         <img
           src={currentImage.src}
           alt={currentImage.alt}
-          className="max-h-[70vh] sm:max-h-[75vh] w-auto max-w-full object-contain rounded-lg shadow-2xl transition-transform duration-300"
+          className="max-h-[68vh] sm:max-h-[72vh] w-auto max-w-full object-contain rounded-lg border border-slate-700"
         />
-        {/* Caption */}
         <div className="mt-4 text-center max-w-2xl px-4">
-          <h3 className="text-white text-base sm:text-lg font-semibold font-heading">
+          <h3 className="text-white text-sm sm:text-base font-bold font-heading">
             {currentImage.title}
           </h3>
-          <p className="text-gray-300 text-xs sm:text-sm mt-1">
+          <p className="text-slate-300 text-xs sm:text-sm font-light mt-1">
             {currentImage.caption}
           </p>
         </div>

@@ -15,7 +15,7 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
   title,
   highlight,
   description,
-  align = 'center',
+  align = 'left',
   className = '',
   id,
 }) => {
@@ -23,28 +23,25 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
 
   return (
     <div
-      className={`mb-5 sm:mb-7 ${isCentered ? 'text-center mx-auto max-w-2xl' : 'max-w-xl'} ${className}`}
+      className={`mb-6 sm:mb-8 ${isCentered ? 'text-center mx-auto max-w-2xl' : 'text-left max-w-2xl'} ${className}`}
       id={id}
     >
       {badge && (
-        <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-100 mb-1.5">
-          <span className="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
+        <p className="text-[11px] font-semibold uppercase tracking-widest text-school-primary mb-1.5">
           {badge}
-        </div>
+        </p>
       )}
-      <h2 className="text-2xl sm:text-3xl font-bold font-heading text-gray-900 tracking-tight leading-snug">
+      <h2 className="text-2xl sm:text-3xl font-bold font-heading text-school-heading tracking-tight leading-snug">
         {title}
-        {highlight && <span className="text-blue-600 ml-1.5">{highlight}</span>}
+        {highlight && <span className="text-school-primary ml-1.5">{highlight}</span>}
       </h2>
       {description && (
-        <p className="mt-1.5 text-xs sm:text-sm text-gray-600 leading-relaxed font-light">
+        <p className="mt-2 text-sm text-school-body leading-relaxed font-light">
           {description}
         </p>
       )}
       <div
-        className={`mt-2 h-0.5 w-12 bg-blue-600 rounded-full ${
-          isCentered ? 'mx-auto' : ''
-        }`}
+        className={`mt-3 h-0.5 w-10 bg-school-primary ${isCentered ? 'mx-auto' : ''}`}
         aria-hidden="true"
       />
     </div>

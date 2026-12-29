@@ -19,7 +19,7 @@ export const App: React.FC = () => {
       <Navigation />
 
       {/* Main Content Sections */}
-      <main className="flex-grow">
+      <main id="main-content" className="flex-grow">
         {/* 2. Hero */}
         <Hero />
 
