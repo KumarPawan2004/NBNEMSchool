@@ -1,5 +1,5 @@
-import React, { useEffect, useCallback, useRef } from 'react';
-import { X, ChevronLeft, ChevronRight } from 'lucide-react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
+import { X, ChevronLeft, ChevronRight, ImageOff } from 'lucide-react';
 import { GalleryImage } from '../types';
 
 interface ImageLightboxProps {
@@ -20,6 +20,18 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({
   const currentImage = images[currentIndex];
   const total = images.length;
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const imgRef = useRef<HTMLImageElement | null>(null);
+  const [imgLoaded, setImgLoaded] = useState(false);
+  const [imgError, setImgError] = useState(false);
+
+  useEffect(() => {
+    setImgError(false);
+    if (imgRef.current && imgRef.current.complete && imgRef.current.naturalWidth > 0) {
+      setImgLoaded(true);
+    } else {
+      setImgLoaded(false);
+    }
+  }, [currentImage?.src]);
 
   const handlePrev = useCallback(() => {
     if (total === 0) return;
@@ -108,12 +120,36 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({
       </button>
 
       {/* Image & Caption */}
-      <div className="max-w-4xl max-h-[85vh] flex flex-col items-center justify-center select-none">
-        <img
-          src={currentImage.src}
-          alt={currentImage.alt}
-          className="max-h-[68vh] sm:max-h-[72vh] w-auto max-w-full object-contain rounded-lg border border-slate-700"
-        />
+      <div className="max-w-4xl w-full max-h-[85vh] flex flex-col items-center justify-center select-none">
+        <div className="relative w-full max-w-3xl min-h-[220px] sm:min-h-[340px] flex items-center justify-center rounded-lg overflow-hidden">
+          {!imgLoaded && !imgError && (
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-slate-800 animate-pulse rounded-lg border border-slate-700"
+            />
+          )}
+          {imgError ? (
+            <div className="flex flex-col items-center justify-center gap-2 text-slate-300 py-16">
+              <ImageOff className="w-7 h-7" strokeWidth={1.75} aria-hidden="true" />
+              <span className="text-xs font-light">Image unavailable</span>
+            </div>
+          ) : (
+            <img
+              ref={imgRef}
+              src={currentImage.src}
+              alt={currentImage.alt}
+              decoding="async"
+              onLoad={() => setImgLoaded(true)}
+              onError={() => {
+                setImgError(true);
+                setImgLoaded(false);
+              }}
+              className={`max-h-[68vh] sm:max-h-[72vh] w-auto max-w-full object-contain rounded-lg border border-slate-700 transition-opacity duration-300 ${
+                imgLoaded ? 'opacity-100' : 'opacity-0'
+              }`}
+            />
+          )}
+        </div>
         <div className="mt-4 text-center max-w-2xl px-4">
           <h3 className="text-white text-sm sm:text-base font-bold font-heading">
             {currentImage.title}

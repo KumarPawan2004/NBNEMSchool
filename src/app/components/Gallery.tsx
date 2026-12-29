@@ -3,6 +3,7 @@ import { Maximize2, Camera } from 'lucide-react';
 import { SectionHeading } from './SectionHeading';
 import { ImageLightbox } from './ImageLightbox';
 import { galleryData, galleryCategories, GalleryCategory } from '../data/gallery';
+import { LazyImage } from './LazyImage';
 
 export const Gallery: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<GalleryCategory>('All');
@@ -80,11 +81,10 @@ export const Gallery: React.FC = () => {
                   className="relative block w-full aspect-[4/3] overflow-hidden rounded-lg border border-school-border bg-slate-100 cursor-pointer interactive-btn text-left"
                   aria-label={`Open ${image.title} in fullscreen preview`}
                 >
-                  <img
+                  <LazyImage
                     src={image.src}
                     alt={image.alt}
-                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                    loading="lazy"
+                    className="transition-transform duration-300 group-hover:scale-[1.03]"
                   />
                   <span
                     className="absolute top-2 right-2 p-1.5 rounded-md bg-slate-900/75 text-white opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-150"

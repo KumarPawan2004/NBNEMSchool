@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowRight, ChevronDown } from 'lucide-react';
 import { schoolConfig } from '../data/school';
+import { LazyImage } from './LazyImage';
 
 export const Hero: React.FC = () => {
   const handleScrollTo = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
@@ -90,11 +91,10 @@ export const Hero: React.FC = () => {
           <div className="lg:col-span-5">
             <figure className="overflow-hidden rounded-lg border border-school-border bg-white">
               <div className="aspect-[16/10] w-full overflow-hidden bg-slate-100">
-                <img
+                <LazyImage
                   src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=900&auto=format&fit=crop&q=80"
                   alt="Nav Bharat Nirman English Medium School campus building in Chanho"
-                  className="w-full h-full object-cover"
-                  loading="eager"
+                  eager
                 />
               </div>
               <figcaption className="px-4 py-3 text-left border-t border-school-border bg-white">

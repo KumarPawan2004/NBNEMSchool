@@ -2,6 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { Mail, Phone, Building2 } from 'lucide-react';
 import { SectionHeading } from './SectionHeading';
 import { staffData, staffDepartments } from '../data/staff';
+import { LazyImage } from './LazyImage';
 
 export const Staff: React.FC = () => {
   const [selectedDept, setSelectedDept] = useState<string>('All');
@@ -65,12 +66,13 @@ export const Staff: React.FC = () => {
               >
                 <div>
                   <div className="flex items-start gap-3.5 mb-2.5">
-                    <img
-                      src={staff.avatar}
-                      alt={`${staff.name}, ${staff.role}`}
-                      className="w-12 h-12 rounded-full object-cover object-top border border-school-border shrink-0 bg-slate-100"
-                      loading="lazy"
-                    />
+                    <div className="w-12 h-12 rounded-full overflow-hidden border border-school-border shrink-0 bg-slate-100">
+                      <LazyImage
+                        src={staff.avatar}
+                        alt={`${staff.name}, ${staff.role}`}
+                        objectPosition="top"
+                      />
+                    </div>
                     <div className="min-w-0 flex-1">
                       <p className="text-[10px] font-semibold uppercase tracking-wider text-school-primary">
                         {staff.department}

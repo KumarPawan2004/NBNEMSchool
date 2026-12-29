@@ -2,6 +2,7 @@ import React from 'react';
 import { Check, Laptop, Sun, Shield } from 'lucide-react';
 import { SectionHeading } from './SectionHeading';
 import { schoolConfig } from '../data/school';
+import { LazyImage } from './LazyImage';
 
 export const About: React.FC = () => {
   return (
@@ -73,11 +74,9 @@ export const About: React.FC = () => {
           <div className="lg:col-span-5 space-y-4">
             <figure className="overflow-hidden rounded-lg border border-school-border bg-white">
               <div className="aspect-[16/10] w-full overflow-hidden bg-slate-100">
-                <img
+                <LazyImage
                   src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=900&auto=format&fit=crop&q=80"
                   alt="Students learning in an English medium classroom at Nav Bharat Nirman"
-                  className="w-full h-full object-cover"
-                  loading="lazy"
                 />
               </div>
             </figure>

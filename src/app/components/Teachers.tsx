@@ -3,6 +3,7 @@ import { GraduationCap, Award } from 'lucide-react';
 import { SectionHeading } from './SectionHeading';
 import { teachersData } from '../data/teachers';
 import { schoolConfig } from '../data/school';
+import { LazyImage } from './LazyImage';
 
 export const Teachers: React.FC = () => {
   return (
@@ -24,11 +25,10 @@ export const Teachers: React.FC = () => {
           {teachersData.map((teacher) => (
             <article key={teacher.id} className="flex flex-col text-left">
               <div className="aspect-[4/3] w-full overflow-hidden rounded-lg border border-school-border bg-slate-100 mb-3">
-                <img
+                <LazyImage
                   src={teacher.image}
                   alt={`Portrait of ${teacher.name}, ${teacher.subject}`}
-                  className="w-full h-full object-cover object-top"
-                  loading="lazy"
+                  objectPosition="top"
                 />
               </div>
 

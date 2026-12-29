@@ -3,6 +3,7 @@ import { Calendar, Clock, ArrowRight, X, Info, AlertCircle } from 'lucide-react'
 import { SectionHeading } from './SectionHeading';
 import { blogPostsData, blogCategories, BlogCategory } from '../data/blog';
 import { BlogPost } from '../types';
+import { LazyImage } from './LazyImage';
 
 export const Blog: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<BlogCategory>('All');
@@ -120,11 +121,9 @@ export const Blog: React.FC = () => {
             >
               <div>
                 <div className="aspect-[16/10] w-full overflow-hidden bg-slate-100 border-b border-school-border">
-                  <img
+                  <LazyImage
                     src={post.image}
                     alt={post.imageAlt}
-                    className="w-full h-full object-cover"
-                    loading="lazy"
                   />
                 </div>
 
@@ -279,10 +278,10 @@ export const Blog: React.FC = () => {
             </button>
 
             <div className="aspect-[16/9] rounded-lg overflow-hidden mb-4 bg-slate-100 border border-school-border mt-4 sm:mt-0">
-              <img
+              <LazyImage
                 src={activeArticle.image}
                 alt={activeArticle.imageAlt}
-                className="w-full h-full object-cover"
+                eager
               />
             </div>
 
